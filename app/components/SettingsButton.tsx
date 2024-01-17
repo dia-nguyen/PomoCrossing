@@ -1,0 +1,12 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGear } from "@fortawesome/free-solid-svg-icons";
+import { HandleClickProps } from "../lib/types";
+
+export default function SettingsButton({ handleClick } : HandleClickProps) {
+  return (
+    <button className="fixed top-10 right-10 text-white text-2xl z-10" onClick={() => handleClick()}>
+      <FontAwesomeIcon icon={faGear} />
+    </button>
+  );
+}
+
