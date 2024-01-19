@@ -1,22 +1,31 @@
 import { Select, SelectItem } from "@nextui-org/react";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { settingsContext } from "./SettingsContext";
-import { VideoBackground } from "../lib/types";
-import { capitalize } from "../lib/helpers";
+import { VIDEOS_DATA as videos } from "../lib/data";
 
 export default function VideoTypeDropdown() {
-  const backgrounds: VideoBackground[] = ["library", "winter", "cafe"];
   const { setVideoBackground, videoBackground } = useContext(settingsContext);
+  const [value, setValue] = useState<any>(new Set([videoBackground.value]));
+  // TODO: fix type this value (sets)
+
+  useEffect(() => {
+    if (value.currentKey) {
+      const selectedVideo = videos.find(video => video.value === value.currentKey)
+      if (selectedVideo) setVideoBackground(selectedVideo);
+    }
+  }, [value, setVideoBackground]);
 
   return (
     <Select
       label="Background"
+      placeholder={videoBackground.label}
+      selectedKeys={value}
       className="w-full"
-      placeholder={capitalize(videoBackground)}
+      onSelectionChange={setValue}
     >
-      {backgrounds.map((background) => (
-        <SelectItem key={background} value={background} onClick={() => setVideoBackground(background)}>
-          {capitalize(background)}
+      {videos.map((video) => (
+        <SelectItem key={video.value} value={video.value}>
+          {video.label}
         </SelectItem>
       ))}
     </Select>

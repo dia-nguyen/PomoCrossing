@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { settingsContext } from "./SettingsContext"
-import { ChildrenProps, SettingsContextProps, TimerLengthProps, TimerSize, VideoBackground } from "../lib/types";
+import { ChildrenProps, SettingsContextProps, TimerLengthProps, TimerSize, VideoDataProps } from "../lib/types";
+import { VIDEOS_DATA as videos, TIMER_SIZES_DATA as timerSizes } from "../lib/data";
 
 export default function SettingsProvider({children}:ChildrenProps){
   const [timerLength, setTimerLength] = useState<TimerLengthProps>({
@@ -11,11 +12,11 @@ export default function SettingsProvider({children}:ChildrenProps){
     longBreak: 15,
   });
 
-  const [timerSize, setTimerSize] = useState<TimerSize>("default");
+  const [timerSize, setTimerSize] = useState<TimerSize>(timerSizes[0]);
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [isDisplaySettings, setIsDisplaySettings] = useState<boolean>(false);
-  const [videoBackground, setVideoBackground] = useState<VideoBackground>("library");
+  const [videoBackground, setVideoBackground] = useState<VideoDataProps>(videos[4]);
   const [isTimerLocked, setIsTimerLocked] = useState<boolean>(false);
 
   return(

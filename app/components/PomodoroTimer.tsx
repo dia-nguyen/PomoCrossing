@@ -101,13 +101,13 @@ export default function PomodoroTimer() {
 
   return (
     <Draggable cancel="button" bounds="parent" disabled={isTimerLocked}>
-      <div className={`text-white place-self-center text-${timerSize === "small" ? "left" : "center"}`}>
+      <div className={`z-10 text-white place-self-center text-${timerSize.value === "small" ? "left" : "center"}`}>
 
-        {timerSize !== "small" &&
+        {timerSize.value !== "small" &&
           (<div className="mb-2">{isBreaktime ? isLongbreak ? "let's stretch" : "break time" : "lets focus!"}</div>)
         }
 
-        <div className={`${timerSize === "small" ? "flex items-center" : ""}`} >
+        <div className={`${timerSize.value === "small" ? "flex items-center" : ""}`} >
           <Timer time={time} />
           <TimerButton handleClick={isCountingDown ? pauseTimer : resumeTimer} label={`${isCountingDown ? "pause" : "start"}`} />
           <TimerButton handleClick={toggleBreaktime} label="restart" />

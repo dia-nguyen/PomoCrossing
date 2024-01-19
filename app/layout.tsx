@@ -12,6 +12,8 @@ const poppins = Poppins({
 export const viewport = {
   initialScale: 1,
   viewportFit: 'cover',
+  maximumScale: 1,
+  userScalable: 0
 };
 
 export const metadata: Metadata = {

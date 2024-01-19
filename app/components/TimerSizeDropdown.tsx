@@ -1,21 +1,30 @@
 import { Select, SelectItem } from "@nextui-org/react";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { settingsContext } from "./SettingsContext";
-import { TimerSize } from "../lib/types";
-import { capitalize } from "../lib/helpers";
+import { TIMER_SIZES_DATA as timerSizes } from "../lib/data";
 
 export default function TimerSizeDropdown() {
-  const timerSizes: TimerSize[] = ["default", "medium", "small"];
   const { setTimerSize, timerSize } = useContext(settingsContext);
+  const [value, setValue] = useState<any>(new Set([timerSize.value]));
+
+  useEffect(() => {
+    if (value.currentKey) {
+      const selectedSize = timerSizes.find(size => size.value === value.currentKey);
+      if (selectedSize) setTimerSize(selectedSize);
+    }
+   }, [value, setTimerSize]);
+
   return (
     <Select
       label="Timer Size"
       className="w-full"
-      placeholder={capitalize(timerSize)}
+      placeholder={timerSize.label}
+      selectedKeys={value}
+      onSelectionChange={setValue}
     >
       {timerSizes.map((size) => (
-        <SelectItem key={size} value={size} onClick={() => setTimerSize(size)}>
-          {capitalize(size)}
+        <SelectItem key={size.value} value={size.value}>
+          {size.label}
         </SelectItem>
       ))}
     </Select>

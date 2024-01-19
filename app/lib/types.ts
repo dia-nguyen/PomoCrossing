@@ -2,19 +2,19 @@ import React from "react";
 
 export interface SettingsContextProps {
   timerLength: TimerLengthProps;
-  setTimerLength: ({}) => void;
+  setTimerLength: ({ }) => void;
   cyclesCompleted: number;
-  setCyclesCompleted: ({}) => void;
+  setCyclesCompleted: ({ }) => void;
   isCountingDown: boolean;
-  setIsCountingDown: ({}) => void;
+  setIsCountingDown: ({ }) => void;
   timerSize: TimerSize;
-  setTimerSize: ({}) => void;
+  setTimerSize: ({ }) => void;
   isDisplaySettings: boolean;
-  setIsDisplaySettings: ({}) => void;
-  videoBackground: VideoBackground;
-  setVideoBackground: ({}) => void;
+  setIsDisplaySettings: ({ }) => void;
+  videoBackground: VideoDataProps;
+  setVideoBackground: ({ }) => void;
   isTimerLocked: boolean;
-  setIsTimerLocked: ({}) => void;
+  setIsTimerLocked: ({ }) => void;
 }
 
 export interface TimerLengthProps {
@@ -27,9 +27,17 @@ export interface ChildrenProps {
   children: React.ReactNode;
 }
 
-export type TimerSize = "default" | "medium" | "small";
 
-export type VideoBackground = "library" | "cafe" | "winter";
+export interface VideoDataProps {
+  label: string;
+  value: string;
+  url: string;
+}
+
+export type TimerSize = {
+  label: string,
+  value: string,
+}
 
 export interface ReadableTimeProps {
   min: string;
@@ -39,5 +47,5 @@ export interface ReadableTimeProps {
 export type HandleClickType = () => void;
 
 export interface HandleClickProps {
-  handleClick: HandleClickType
+  handleClick: HandleClickType;
 }
