@@ -3,10 +3,6 @@ import React from "react";
 export interface SettingsContextProps {
   timerLength: TimerLengthProps;
   setTimerLength: ({ }) => void;
-  cyclesCompleted: number;
-  setCyclesCompleted: ({ }) => void;
-  isCountingDown: boolean;
-  setIsCountingDown: ({ }) => void;
   timerSize: TimerSize;
   setTimerSize: ({ }) => void;
   isDisplaySettings: boolean;

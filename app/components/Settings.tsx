@@ -2,7 +2,7 @@
 import SettingsButton from "./SettingsButton";
 import TimerSizeDropdown from "./TimerSizeDropdown";
 import VideoTypeDropdown from "./VideoTypeDropdown";
-import TimerLengthSlider from "./TimeLengthSlider";
+import TimerLengthSliders from "./TimeLengthSlider";
 import TimerDragLock from "./TimerDragLock";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure } from "@nextui-org/react";
 
@@ -12,16 +12,20 @@ export default function Settings() {
   return (
     <>
       <SettingsButton handleClick={() => onOpen()} />
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} size="sm">
+      <Modal backdrop="blur" isOpen={isOpen} onOpenChange={onOpenChange} size="sm"
+      classNames={{
+        backdrop: "backdrop-blur backdrop-saturate-100",
+      }}
+      >
         <ModalContent>
           {() => (
             <>
               <ModalHeader>Settings</ModalHeader>
               <ModalBody>
-                <TimerLengthSlider/>
+                <TimerLengthSliders/>
+                <TimerDragLock/>
                 <TimerSizeDropdown/>
                 <VideoTypeDropdown/>
-                <TimerDragLock/>
               </ModalBody>
               <ModalFooter />
             </>

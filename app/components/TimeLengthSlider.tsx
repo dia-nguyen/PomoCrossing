@@ -4,7 +4,7 @@ import { settingsContext } from "./SettingsContext";
 import { TimerLengthProps } from "../lib/types";
 import { formatTimerLabel } from "../lib/helpers";
 
-export default function TimerLengthSlider() {
+export default function TimerLengthSliders() {
   const { timerLength, setTimerLength } = useContext(settingsContext);
 
   const timerLengths = Object.entries(timerLength).map(([key, value]) => (

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Varela_Round } from 'next/font/google';
 import './globals.css';
 
-const poppins = Poppins({
+const varelaRound = Varela_Round({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-poppins',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-varela-round',
+  weight: ['400'],
 });
 
 export const viewport = {
@@ -33,7 +33,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${poppins.variable}`}>{children}</body>
+      <body className={`${varelaRound.className}`}>{children}</body>
     </html>
   );
 }
+
+

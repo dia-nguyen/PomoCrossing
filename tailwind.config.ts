@@ -8,6 +8,11 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}',
   ],
+  safelist: [
+    'text-9xl',
+    'text-7xl',
+    'text-6xl',
+  ],
   theme: {
     extend: {
       backgroundImage: {
@@ -15,11 +20,9 @@ const config: Config = {
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
-      textShadow: {
-        sm: '0 1px 2px var(--tw-shadow-color)',
-        DEFAULT: '0 2px 4px var(--tw-shadow-color)',
-        lg: '0 8px 16px var(--tw-shadow-color)',
-      },
+      dropShadow: {
+        'sm': '0px 0px 5px var(--tw-shadow-color)',
+      }
     },
   },
   darkMode: "class",

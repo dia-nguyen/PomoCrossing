@@ -8,7 +8,10 @@ export default function TimerDragLock() {
     <Switch
       aria-label="Lock Timer"
       isSelected={isTimerLocked}
-      onValueChange={()=>setIsTimerLocked((prev:boolean)=>!prev)}
-    >Lock Timer</Switch>
-  )
+      className="max-w-full flex-row-reverse justify-between"
+      onValueChange={() => setIsTimerLocked((prev: boolean) => !prev)}
+    >
+      <label className="text-small">Lock Timer</label>
+    </Switch>
+);
 }

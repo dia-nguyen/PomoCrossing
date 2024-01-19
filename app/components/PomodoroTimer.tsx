@@ -8,6 +8,7 @@ import Timer from "./Timer";
 import { ReadableTimeProps } from "../lib/types";
 import useSound from "use-sound";
 import TimerButton from "./TimerButton";
+import TimerLabel from "./TimerLabel";
 
 /**
  * PomodoroTimer Component
@@ -17,7 +18,9 @@ import TimerButton from "./TimerButton";
 *
 */
 export default function PomodoroTimer() {
-  const { timerLength, isCountingDown, setIsCountingDown, cyclesCompleted, setCyclesCompleted, timerSize, isTimerLocked } = useContext(settingsContext);
+  const { timerLength, timerSize, isTimerLocked } = useContext(settingsContext);
+  const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
+  const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [isBreaktime, setIsBreakTime] = useState<boolean>(false);
   const [countdownTime, setCountdownTime] = useState<number>(timerLength.focus); // in ms
   const [playAlert] = useSound("/tones/animal_crossing_beep.mp3");
@@ -59,7 +62,7 @@ export default function PomodoroTimer() {
         clearInterval(countDown);
       };
     }
-  }, [countdownTime, isCountingDown]);
+  }, [countdownTime, isCountingDown, isBreaktime, playAlert]);
 
   const pauseTimer = () => {
     setIsCountingDown(false);
@@ -91,7 +94,7 @@ export default function PomodoroTimer() {
       sec: DEFAULT_TIMER.sec
     });
     setIsCountingDown(false);
-  }, [countdownTime]);
+  }, [countdownTime, DEFAULT_TIMER.min, DEFAULT_TIMER.sec]);
 
 
   useEffect(() => {
@@ -101,11 +104,9 @@ export default function PomodoroTimer() {
 
   return (
     <Draggable cancel="button" bounds="parent" disabled={isTimerLocked}>
-      <div className={`z-10 text-white place-self-center text-${timerSize.value === "small" ? "left" : "center"}`}>
+      <div className={`z-10 text-white text-shadow place-self-center text-${timerSize.value === "small" ? "left" : "center"}`}>
 
-        {timerSize.value !== "small" &&
-          (<div className="mb-2">{isBreaktime ? isLongbreak ? "let's stretch" : "break time" : "lets focus!"}</div>)
-        }
+        {timerSize.value !== "small" && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak}/>)}
 
         <div className={`${timerSize.value === "small" ? "flex items-center" : ""}`} >
           <Timer time={time} />

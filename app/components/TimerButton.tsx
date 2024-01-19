@@ -6,11 +6,16 @@ import { HandleClickType } from "../lib/types";
 
 export default function TimerButton({ handleClick, label }: TimerButtonProps) {
   const { timerSize } = useContext(settingsContext);
+  const icons = {
+    "start": faPlay,
+    "restart": faRotateRight,
+    "pause": faPause,
+  };
+  const icon = icons[label as keyof typeof icons];
+
   return (
     <button className={`${timerSize.value === "small" ? "text-3xl px-2 mx-2" : "text-2xl mx-3 mt-5"}`} onClick={() => handleClick()}>
-      {label === "start" && <FontAwesomeIcon icon={faPlay} />}
-      {label === "restart" && <FontAwesomeIcon icon={faRotateRight} />}
-      {label === "pause" && <FontAwesomeIcon icon={faPause} />}
+      <FontAwesomeIcon icon={icon} className="drop-shadow-sm" />
     </button>
   );
 
