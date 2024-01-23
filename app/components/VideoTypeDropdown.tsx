@@ -2,6 +2,7 @@ import { Select, SelectItem } from "@nextui-org/react";
 import { useContext, useEffect, useState } from "react";
 import { settingsContext } from "./SettingsContext";
 import { VIDEOS_DATA as videos } from "../lib/data";
+import { saveToLocalStorage } from "../lib/settings";
 
 export default function VideoTypeDropdown() {
   const { setVideoBackground, videoBackground } = useContext(settingsContext);
@@ -10,8 +11,8 @@ export default function VideoTypeDropdown() {
 
   useEffect(() => {
     if (value.currentKey) {
-      const selectedVideo = videos.find(video => video.value === value.currentKey)
-      if (selectedVideo) setVideoBackground(selectedVideo);
+      const selectedVideo = videos.find(video => video.value === value.currentKey);
+      if (selectedVideo) saveToLocalStorage(selectedVideo, "videoBackground", setVideoBackground);
     }
   }, [value, setVideoBackground]);
 

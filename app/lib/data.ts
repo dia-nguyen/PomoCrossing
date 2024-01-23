@@ -3,7 +3,7 @@ export const VIDEOS_DATA = [
   { label: "Bakery", value: "bakery", id: "Dyz8QHwfluk" },
   { label: "Cafe", value: "cafe", id: "CBG0Px9oaWY" },
   { label: "Winter", value: "winter", id: "H1RidVTd2q4" },
-  { label: "Cat Nap", value: "catnap", id: "GrG2-oX5z24" },
+  { label: "Coffee Buddy", value: "coffee-buddy", id: "QKxV9vj5Cq8" },
 ];
 
 export const TIMER_SIZES_DATA = [
@@ -14,5 +14,20 @@ export const TIMER_SIZES_DATA = [
 
 export const SPOTIFY_PLAYLIST_DATA = [
   { label: "Coffee Shop", value: "ac-coffee-shop", id: "1fvxdFJ4gMaLEsC4hsgzF9?si=9e76e410a546420d" },
-  { label: "Animal Crossing Study Time", value: "ac-study-time", id: "1KChw2emot79vRiD0zwaVD?si=4042153e7bea48c8" },
+  { label: "Study Time", value: "ac-study-time", id: "1KChw2emot79vRiD0zwaVD?si=4042153e7bea48c8" },
+  { label: "Lofi", value: "ac-lofi", id: "6RVYRIHf8lNXkZ84VYXUXa?si=cf430d392dfa4afd" }
+];
+
+export const DEFAULT_TIMER_DATA = {
+  focus: 25,
+  shortBreak: 5,
+  longBreak: 15,
+};
+
+export const AMBIENT_SOUNDS_DATA = [
+  { label: "Forest", id: "forest"},
+  { label: "Soft Rain", id: "soft-rain"},
+  { label: "Fireplace", id: "fireplace"},
+  { label: "Gentle Wind", id: "gentle-wind"},
+  { label: "River", id: "river"},
 ]

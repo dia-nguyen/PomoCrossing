@@ -8,9 +8,6 @@ import { ReadableTimeProps } from "../lib/types";
 import useSound from "use-sound";
 import TimerButton from "./TimerButton";
 import TimerLabel from "./TimerLabel";
-import { Tooltip } from "@nextui-org/react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLock, faLockOpen } from "@fortawesome/free-solid-svg-icons";
 
 /**
  * PomodoroTimer Component
@@ -20,7 +17,7 @@ import { faLock, faLockOpen } from "@fortawesome/free-solid-svg-icons";
 *
 */
 export default function PomodoroWidget() {
-  const { timerLength, timerSize, isTimerLocked, setIsTimerLocked } = useContext(settingsContext);
+  const { timerLength, timerSize, } = useContext(settingsContext);
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [isBreaktime, setIsBreakTime] = useState<boolean>(false);
@@ -31,7 +28,6 @@ export default function PomodoroWidget() {
     min: (countdownTime < 10 ? "0" : "") + (countdownTime).toString(),
     sec: "00",
   };
-
 
   const [time, setTime] = useState<ReadableTimeProps>({
     min: DEFAULT_TIMER.min,
@@ -114,14 +110,6 @@ export default function PomodoroWidget() {
       </div>
 
       {/* <div>completed: {cyclesCompleted}</div> */}
-
-      <div className="group-hover:opacity-80 opacity-0 text-white transition-opacity ease-in-out grid gap-1 absolute top-0 -right-7">
-        <Tooltip placement="right-end" content={isTimerLocked ? "unlock timer" : "lock timer"}>
-          <button onClick={() => setIsTimerLocked((prev: boolean) => !prev)}>
-            <FontAwesomeIcon icon={isTimerLocked ? faLockOpen : faLock} />
-          </button>
-        </Tooltip>
-      </div>
     </>
   );
 }

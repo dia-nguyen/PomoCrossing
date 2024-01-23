@@ -6,6 +6,7 @@ import SettingsProvider from "./components/SettingsProvider";
 import YoutubeBackground from "./components/YoutubeBackground";
 import SpotifyWidget from "./components/SpotifyWidget";
 import SpotifyDraggable from "./components/SpotifyDraggable";
+import AmbientSounds from "./components/AmbientSounds";
 
 export default function App() {
   return (
@@ -15,6 +16,8 @@ export default function App() {
           <PomodoroTimerDraggable />
           <YoutubeBackground/>
           <Settings />
+
+          {/* <AmbientSounds/> */}
           <SpotifyDraggable/>
         </SettingsProvider>
       </main>

@@ -5,8 +5,6 @@ export interface SettingsContextProps {
   setTimerLength: ({ }) => void;
   timerSize: TimerSize;
   setTimerSize: ({ }) => void;
-  isDisplaySettings: boolean;
-  setIsDisplaySettings: ({ }) => void;
   videoBackground: DataProps;
   setVideoBackground: ({ }) => void;
   spotifyPlaylist: DataProps;
@@ -17,6 +15,8 @@ export interface SettingsContextProps {
   setIsSpotifyExpanded: ({ }) => void;
   isSpotifyLocked: boolean,
   setIsSpotifyLocked: ({ }) => void;
+  currentSound: SoundProps,
+  setCurrentSound: ({ }) => void;
 }
 
 export interface TimerLengthProps {
@@ -44,6 +44,11 @@ export type TimerSize = {
 export interface ReadableTimeProps {
   min: string;
   sec: string;
+}
+
+export interface SoundProps {
+  label: string,
+  id: string
 }
 
 export type HandleClickType = () => void;

@@ -7,6 +7,7 @@ import TimerLengthSliders from "./TimeLengthSlider";
 import TimerDragLock from "./TimerDragLock";
 import SpotifyPlaylistDropdown from "./SpotifyPlaylistDropdown";
 import SpotifyPlayerSize from "./SpotifyPlayerSize";
+import AmbientSoundSettings from "./AmbientSoundSettings";
 
 export default function Settings() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -52,13 +53,19 @@ export function SettingsTabs() {
 
         <hr className="my-3"/>
         <p className="text-xs text-center">
-          To access full playlist <a className="text-green-500" href="https://accounts.spotify.com/en/login" target="_blank">Login to Spotify</a> then refresh
+          To access full playlist <a className="text-green-500" href="https://accounts.spotify.com/en/login" target="_blank">login to Spotify</a> then refresh
           <br />
           <span className="text-neutral-400">
             (Only available for premium users on Desktop)
           </span>
         </p>
-        <p className="text-xs text-center"></p>
+
+      </Tab>
+      <Tab key="credits" title="Credits">
+        <div className="text-xs text-center">
+          <p>Youtube video loops by <a href="https://www.youtube.com/@ChillCrossingHour" target="_blank" className="text-blue-400">@ChillCrossingHour</a></p>
+
+        </div>
       </Tab>
     </Tabs>
   );

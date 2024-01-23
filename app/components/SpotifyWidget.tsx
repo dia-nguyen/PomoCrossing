@@ -21,11 +21,11 @@ export default function SpotifyWidget({
   const url = new URL(link);
   return (
     <iframe
+      key="spotify"
       title="Spotify Web Player"
       src={`https://open.spotify.com/embed${url.pathname}`}
       width={width}
       height={height}
-      // frameBorder={frameBorder}
       allow={allow}
       style={{
         borderRadius: 8,
@@ -34,13 +34,3 @@ export default function SpotifyWidget({
     />
   );
 }
-
-// import Draggable from "react-draggable";
-
-// export default function SpotifyWidget() {
-//   return (
-//       <iframe style={{borderRadius:"12px"}} src="https://open.spotify.com/embed/playlist/1fvxdFJ4gMaLEsC4hsgzF9?utm_source=generator&theme=0" width="300" height="352" frameBorder="0" allowFullScreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-//   );
-// }
-
-// <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1fvxdFJ4gMaLEsC4hsgzF9?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>

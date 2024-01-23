@@ -2,6 +2,7 @@ import { Select, SelectItem, Tooltip } from "@nextui-org/react";
 import { useContext, useEffect, useState } from "react";
 import { settingsContext } from "./SettingsContext";
 import { SPOTIFY_PLAYLIST_DATA as playlists } from "../lib/data";
+import { saveToLocalStorage } from "../lib/settings";
 
 export default function SpotifyPlaylistDropdown() {
   const { setSpotifyPlaylist, spotifyPlaylist } = useContext(settingsContext);
@@ -10,8 +11,8 @@ export default function SpotifyPlaylistDropdown() {
 
   useEffect(() => {
     if (value.currentKey) {
-      const selectedVideo = playlists.find(playlist => playlist.value === value.currentKey)
-      if (selectedVideo) setSpotifyPlaylist(selectedVideo);
+      const selectedPlaylist = playlists.find(playlist => playlist.value === value.currentKey)
+      if (selectedPlaylist) saveToLocalStorage(selectedPlaylist, "spotifyPlaylist", setSpotifyPlaylist);
     }
   }, [value, setSpotifyPlaylist]);
 

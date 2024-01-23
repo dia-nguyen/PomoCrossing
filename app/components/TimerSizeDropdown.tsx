@@ -2,6 +2,7 @@ import { Select, SelectItem } from "@nextui-org/react";
 import { useContext, useEffect, useState } from "react";
 import { settingsContext } from "./SettingsContext";
 import { TIMER_SIZES_DATA as timerSizes } from "../lib/data";
+import { saveToLocalStorage } from "../lib/settings";
 
 export default function TimerSizeDropdown() {
   const { setTimerSize, timerSize } = useContext(settingsContext);
@@ -10,7 +11,9 @@ export default function TimerSizeDropdown() {
   useEffect(() => {
     if (value.currentKey) {
       const selectedSize = timerSizes.find(size => size.value === value.currentKey);
-      if (selectedSize) setTimerSize(selectedSize);
+      if (selectedSize) {
+        saveToLocalStorage(selectedSize, "timerSize", setTimerSize);
+      }
     }
    }, [value, setTimerSize]);
 
