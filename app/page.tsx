@@ -1,18 +1,21 @@
 "use client";
 import { NextUIProvider } from "@nextui-org/react";
-import PomodoroTimer from "./components/PomodoroTimer";
+import PomodoroTimerDraggable from "./components/PomodoroTimerDraggable";
 import Settings from "./components/Settings";
 import SettingsProvider from "./components/SettingsProvider";
 import YoutubeBackground from "./components/YoutubeBackground";
+import SpotifyWidget from "./components/SpotifyWidget";
+import SpotifyDraggable from "./components/SpotifyDraggable";
 
 export default function App() {
   return (
     <NextUIProvider>
       <main className="w-full h-screen grid fixed bg-black">
         <SettingsProvider>
-          <PomodoroTimer />
+          <PomodoroTimerDraggable />
           <YoutubeBackground/>
           <Settings />
+          <SpotifyDraggable/>
         </SettingsProvider>
       </main>
     </NextUIProvider>

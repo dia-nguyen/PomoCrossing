@@ -7,10 +7,16 @@ export interface SettingsContextProps {
   setTimerSize: ({ }) => void;
   isDisplaySettings: boolean;
   setIsDisplaySettings: ({ }) => void;
-  videoBackground: VideoDataProps;
+  videoBackground: DataProps;
   setVideoBackground: ({ }) => void;
+  spotifyPlaylist: DataProps;
+  setSpotifyPlaylist: ({ }) => void;
   isTimerLocked: boolean;
   setIsTimerLocked: ({ }) => void;
+  isSpotifyExpanded: boolean;
+  setIsSpotifyExpanded: ({ }) => void;
+  isSpotifyLocked: boolean,
+  setIsSpotifyLocked: ({ }) => void;
 }
 
 export interface TimerLengthProps {
@@ -24,10 +30,10 @@ export interface ChildrenProps {
 }
 
 
-export interface VideoDataProps {
+export interface DataProps {
   label: string;
   value: string;
-  url: string;
+  id: string;
 }
 
 export type TimerSize = {

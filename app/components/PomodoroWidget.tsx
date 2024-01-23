@@ -3,12 +3,14 @@
 import { useState, useEffect, useContext } from "react";
 import { settingsContext } from "./SettingsContext";
 import { formatTime } from "../lib/helpers";
-import Draggable from "react-draggable";
 import Timer from "./Timer";
 import { ReadableTimeProps } from "../lib/types";
 import useSound from "use-sound";
 import TimerButton from "./TimerButton";
 import TimerLabel from "./TimerLabel";
+import { Tooltip } from "@nextui-org/react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLock, faLockOpen } from "@fortawesome/free-solid-svg-icons";
 
 /**
  * PomodoroTimer Component
@@ -17,8 +19,8 @@ import TimerLabel from "./TimerLabel";
 *
 *
 */
-export default function PomodoroTimer() {
-  const { timerLength, timerSize, isTimerLocked } = useContext(settingsContext);
+export default function PomodoroWidget() {
+  const { timerLength, timerSize, isTimerLocked, setIsTimerLocked } = useContext(settingsContext);
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [isBreaktime, setIsBreakTime] = useState<boolean>(false);
@@ -101,22 +103,25 @@ export default function PomodoroTimer() {
     resetTimer();
   }, [isBreaktime, timerLength]);
 
-
   return (
-    <Draggable cancel="button" bounds="parent" disabled={isTimerLocked}>
-      <div className={`z-10 text-white text-shadow place-self-center text-${timerSize.value === "small" ? "left" : "center"}`}>
+    <>
+      {timerSize.value !== "small" && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak} />)}
 
-        {timerSize.value !== "small" && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak}/>)}
-
-        <div className={`${timerSize.value === "small" ? "flex items-center" : ""}`} >
-          <Timer time={time} />
-          <TimerButton handleClick={isCountingDown ? pauseTimer : resumeTimer} label={`${isCountingDown ? "pause" : "start"}`} />
-          <TimerButton handleClick={toggleBreaktime} label="restart" />
-        </div>
-
-        {/* <div>completed: {cyclesCompleted}</div> */}
-
+      <div className={`${timerSize.value === "small" ? "flex items-center" : ""}`} >
+        <Timer time={time} />
+        <TimerButton handleClick={isCountingDown ? pauseTimer : resumeTimer} label={`${isCountingDown ? "pause" : "start"}`} />
+        <TimerButton handleClick={toggleBreaktime} label="restart" />
       </div>
-    </Draggable>
+
+      {/* <div>completed: {cyclesCompleted}</div> */}
+
+      <div className="group-hover:opacity-80 opacity-0 text-white transition-opacity ease-in-out grid gap-1 absolute top-0 -right-7">
+        <Tooltip placement="right-end" content={isTimerLocked ? "unlock timer" : "lock timer"}>
+          <button onClick={() => setIsTimerLocked((prev: boolean) => !prev)}>
+            <FontAwesomeIcon icon={isTimerLocked ? faLockOpen : faLock} />
+          </button>
+        </Tooltip>
+      </div>
+    </>
   );
 }

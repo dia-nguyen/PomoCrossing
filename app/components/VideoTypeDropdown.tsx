@@ -16,18 +16,20 @@ export default function VideoTypeDropdown() {
   }, [value, setVideoBackground]);
 
   return (
-    <Select
-      label="Background"
-      placeholder={videoBackground.label}
-      selectedKeys={value}
-      className="w-full"
-      onSelectionChange={setValue}
-    >
-      {videos.map((video) => (
-        <SelectItem key={video.value} value={video.value}>
-          {video.label}
-        </SelectItem>
-      ))}
-    </Select>
+    <>
+      <Select
+        label="Background"
+        placeholder={videoBackground.label}
+        selectedKeys={value}
+        className="w-full"
+        onSelectionChange={setValue}
+      >
+        {videos.map((video) => (
+          <SelectItem key={video.value} value={video.value}>
+            {video.label}
+          </SelectItem>
+        ))}
+      </Select>
+    </>
   );
 }

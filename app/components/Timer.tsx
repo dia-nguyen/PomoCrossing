@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { settingsContext } from "./SettingsContext";
 import { ReadableTimeProps } from "../lib/types";
+
 export default function Timer({ time }: { time: ReadableTimeProps; }) {
   const { timerSize } = useContext(settingsContext);
   const sizeClasses = {

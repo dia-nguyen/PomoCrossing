@@ -1,31 +1,29 @@
 
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Tabs, Tab } from "@nextui-org/react";
 import SettingsButton from "./SettingsButton";
 import TimerSizeDropdown from "./TimerSizeDropdown";
 import VideoTypeDropdown from "./VideoTypeDropdown";
 import TimerLengthSliders from "./TimeLengthSlider";
 import TimerDragLock from "./TimerDragLock";
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure } from "@nextui-org/react";
+import SpotifyPlaylistDropdown from "./SpotifyPlaylistDropdown";
+import SpotifyPlayerSize from "./SpotifyPlayerSize";
 
 export default function Settings() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
-
   return (
     <>
       <SettingsButton handleClick={() => onOpen()} />
       <Modal backdrop="blur" isOpen={isOpen} onOpenChange={onOpenChange} size="sm"
-      classNames={{
-        backdrop: "backdrop-blur backdrop-saturate-100",
-      }}
+        classNames={{
+          backdrop: "backdrop-blur backdrop-saturate-100",
+        }}
       >
         <ModalContent>
           {() => (
             <>
               <ModalHeader>Settings</ModalHeader>
               <ModalBody>
-                <TimerLengthSliders/>
-                <TimerDragLock/>
-                <TimerSizeDropdown/>
-                <VideoTypeDropdown/>
+                <SettingsTabs />
               </ModalBody>
               <ModalFooter />
             </>
@@ -36,3 +34,32 @@ export default function Settings() {
   );
 }
 
+
+export function SettingsTabs() {
+  return (
+    <Tabs aria-label="Settings" variant="underlined" fullWidth classNames={{ "panel": "grid gap-3" }}>
+      <Tab key="timer" title="Timer" >
+        <TimerLengthSliders />
+        <TimerDragLock />
+        <TimerSizeDropdown />
+      </Tab>
+      <Tab key="background" title="Background">
+        <VideoTypeDropdown />
+      </Tab>
+      <Tab key="playlist" title="Playlist">
+        <SpotifyPlaylistDropdown />
+        <SpotifyPlayerSize/>
+
+        <hr className="my-3"/>
+        <p className="text-xs text-center">
+          To access full playlist <a className="text-green-500" href="https://accounts.spotify.com/en/login" target="_blank">Login to Spotify</a> then refresh
+          <br />
+          <span className="text-neutral-400">
+            (Only available for premium users on Desktop)
+          </span>
+        </p>
+        <p className="text-xs text-center"></p>
+      </Tab>
+    </Tabs>
+  );
+}
