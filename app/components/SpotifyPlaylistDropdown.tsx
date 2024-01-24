@@ -1,20 +1,27 @@
 import { Select, SelectItem, Tooltip } from "@nextui-org/react";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { settingsContext } from "./SettingsContext";
-import { SPOTIFY_PLAYLIST_DATA as playlists } from "../lib/data";
+import { playlists } from "../lib/data";
 import { saveToLocalStorage } from "../lib/settings";
 
 export default function SpotifyPlaylistDropdown() {
-  const { setSpotifyPlaylist, spotifyPlaylist } = useContext(settingsContext);
+  const { musicPlayerSettings, setMusicPlayerSettings } = useContext(settingsContext);
+  const musicPlayerSettingsRef = useRef(musicPlayerSettings);
+  const { spotifyPlaylist } = musicPlayerSettingsRef.current;
   const [value, setValue] = useState<any>(new Set([spotifyPlaylist.value]));
   // TODO: fix type this value (sets)
 
   useEffect(() => {
+    musicPlayerSettingsRef.current = musicPlayerSettings;
+  }, [musicPlayerSettings]);
+
+
+  useEffect(() => {
     if (value.currentKey) {
-      const selectedPlaylist = playlists.find(playlist => playlist.value === value.currentKey)
-      if (selectedPlaylist) saveToLocalStorage(selectedPlaylist, "spotifyPlaylist", setSpotifyPlaylist);
+      const selectedPlaylist = playlists.find(playlist => playlist.value === value.currentKey);
+      if (selectedPlaylist) saveToLocalStorage(selectedPlaylist, musicPlayerSettingsRef.current, "musicPlayerSettings", "spotifyPlaylist", setMusicPlayerSettings);
     }
-  }, [value, setSpotifyPlaylist]);
+  }, [value, setMusicPlayerSettings]);
 
   return (
     <Select

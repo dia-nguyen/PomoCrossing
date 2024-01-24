@@ -33,7 +33,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${varelaRound.className}`}>{children}</body>
+      <body className={`${varelaRound.className} acnh`}>{children}</body>
     </html>
   );
 }

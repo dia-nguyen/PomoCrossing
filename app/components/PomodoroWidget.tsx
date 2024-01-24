@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import { settingsContext } from "./SettingsContext";
 import { formatTime } from "../lib/helpers";
 import Timer from "./Timer";
@@ -8,6 +8,7 @@ import { ReadableTimeProps } from "../lib/types";
 import useSound from "use-sound";
 import TimerButton from "./TimerButton";
 import TimerLabel from "./TimerLabel";
+import Alert from "./Alert";
 
 /**
  * PomodoroTimer Component
@@ -17,7 +18,8 @@ import TimerLabel from "./TimerLabel";
 *
 */
 export default function PomodoroWidget() {
-  const { timerLength, timerSize, } = useContext(settingsContext);
+  const { timerSettings, setShowAlert } = useContext(settingsContext);
+  const { isExpanded, timerLength } = timerSettings;
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [isBreaktime, setIsBreakTime] = useState<boolean>(false);
@@ -47,6 +49,7 @@ export default function PomodoroWidget() {
         if (timeRemaining <= 0) {
           playAlert();
           clearInterval(countDown);
+          setShowAlert(true);
           if (!isBreaktime) {
             setCyclesCompleted((prev: number) => prev += 1);
           }
@@ -74,7 +77,7 @@ export default function PomodoroWidget() {
     setIsBreakTime(prev => !prev);
   };
 
-  const resetTimer = () => {
+  const resetTimer = useCallback(() => {
     if (isBreaktime) {
       setCountdownTime(timerLength.shortBreak);
       if (isLongbreak) {
@@ -83,7 +86,7 @@ export default function PomodoroWidget() {
     } else {
       setCountdownTime(timerLength.focus);
     }
-  };
+  }, [isBreaktime, isLongbreak, timerLength]);
 
   useEffect(() => {
     // Move setTime and setIsCountingDown logic here
@@ -97,13 +100,12 @@ export default function PomodoroWidget() {
 
   useEffect(() => {
     resetTimer();
-  }, [isBreaktime, timerLength]);
+  }, [isBreaktime, timerLength, resetTimer]);
 
   return (
     <>
-      {timerSize.value !== "small" && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak} />)}
-
-      <div className={`${timerSize.value === "small" ? "flex items-center" : ""}`} >
+      {isExpanded && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak} />)}
+      <div className={`${isExpanded ? "" : "flex items-center"}`} >
         <Timer time={time} />
         <TimerButton handleClick={isCountingDown ? pauseTimer : resumeTimer} label={`${isCountingDown ? "pause" : "start"}`} />
         <TimerButton handleClick={toggleBreaktime} label="restart" />
@@ -113,3 +115,4 @@ export default function PomodoroWidget() {
     </>
   );
 }
+

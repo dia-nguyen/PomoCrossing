@@ -2,7 +2,8 @@ import { useContext } from "react";
 import { settingsContext } from "./SettingsContext";
 
 export default function YoutubeBackground() {
-  const { videoBackground } = useContext(settingsContext);
+  const { videoSettings } = useContext(settingsContext);
+  const { videoBackground} = videoSettings;
 
   return (
     <div className="fixed top-0 left-0 w-screen h-screen z-[-1] overflow-hidden">

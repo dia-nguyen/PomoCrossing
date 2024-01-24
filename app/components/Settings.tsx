@@ -7,19 +7,21 @@ import TimerLengthSliders from "./TimeLengthSlider";
 import TimerDragLock from "./TimerDragLock";
 import SpotifyPlaylistDropdown from "./SpotifyPlaylistDropdown";
 import SpotifyPlayerSize from "./SpotifyPlayerSize";
-import AmbientSoundSettings from "./AmbientSoundSettings";
+import SpotifyPlayerToggle from "./SpotifyPlayerToggle";
+import AmbientToggle from "./AmbientToggle";
+import TimerExpandToggle from "./TimerExpandToggle";
 
 export default function Settings() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   return (
     <>
       <SettingsButton handleClick={() => onOpen()} />
-      <Modal backdrop="blur" isOpen={isOpen} onOpenChange={onOpenChange} size="sm"
+      <Modal backdrop="blur" isOpen={isOpen} onOpenChange={onOpenChange} size="sm" className="text-default-700"
         classNames={{
           backdrop: "backdrop-blur backdrop-saturate-100",
         }}
       >
-        <ModalContent>
+        <ModalContent className="min-h-[470px]">
           {() => (
             <>
               <ModalHeader>Settings</ModalHeader>
@@ -42,31 +44,34 @@ export function SettingsTabs() {
       <Tab key="timer" title="Timer" >
         <TimerLengthSliders />
         <TimerDragLock />
+        <TimerExpandToggle />
         <TimerSizeDropdown />
       </Tab>
+
       <Tab key="background" title="Background">
         <VideoTypeDropdown />
       </Tab>
-      <Tab key="playlist" title="Playlist">
-        <SpotifyPlaylistDropdown />
-        <SpotifyPlayerSize/>
 
-        <hr className="my-3"/>
-        <p className="text-xs text-center">
+      <Tab key="playlist" title="Audio">
+        <p className="text-xs text-center py-4 border rounded">
           To access full playlist <a className="text-green-500" href="https://accounts.spotify.com/en/login" target="_blank">login to Spotify</a> then refresh
           <br />
           <span className="text-neutral-400">
             (Only available for premium users on Desktop)
           </span>
         </p>
-
+        <SpotifyPlaylistDropdown />
+        <SpotifyPlayerToggle />
+        <SpotifyPlayerSize />
+        <AmbientToggle />
       </Tab>
-      <Tab key="credits" title="Credits">
-        <div className="text-xs text-center">
-          <p>Youtube video loops by <a href="https://www.youtube.com/@ChillCrossingHour" target="_blank" className="text-blue-400">@ChillCrossingHour</a></p>
 
+      <Tab key="about" title="About">
+        <div className="text-xs text-center">
+          <p>Youtube video loops by <a href="https://www.youtube.com/@ChillCrossingHour" target="_blank" className="text-primary">@ChillCrossingHour</a></p>
         </div>
       </Tab>
+
     </Tabs>
   );
 }

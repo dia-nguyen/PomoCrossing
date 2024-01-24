@@ -16,6 +16,7 @@ export default function SpotifyWidget({
   wide = false,
   width = wide ? 400 : 300,
   height = wide ? 80 : 380,
+  classNames,
   allow = "encrypted-media ",
 }: SpotifyProps) {
   const url = new URL(link);
@@ -26,6 +27,7 @@ export default function SpotifyWidget({
       src={`https://open.spotify.com/embed${url.pathname}`}
       width={width}
       height={height}
+      className={classNames}
       allow={allow}
       style={{
         borderRadius: 8,

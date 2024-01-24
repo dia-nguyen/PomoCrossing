@@ -1,22 +1,12 @@
 import { Slider } from "@nextui-org/react";
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { settingsContext } from "./SettingsContext";
-import { TimerLengthProps } from "../lib/types";
 import { formatTimerLabel } from "../lib/helpers";
-import { useDebounce } from "use-debounce";
 import { saveToLocalStorage } from "../lib/settings";
 
 export default function TimerLengthSliders() {
-  const { timerLength, setTimerLength } = useContext(settingsContext);
-  const [tempLength, setTempLength] = useState<TimerLengthProps>(timerLength);
-  const debounceDelay = 500;
-  const [debouncedTimerLength] = useDebounce(tempLength, debounceDelay);
-
-  useEffect(() => {
-    if (debouncedTimerLength) {
-      saveToLocalStorage(debouncedTimerLength, "timerLength", setTimerLength);
-    }
-  }, [debouncedTimerLength, setTimerLength]);
+  const { timerSettings, setTimerSettings } = useContext(settingsContext);
+  const { timerLength } = timerSettings;
 
   const timerLengths = Object.entries(timerLength).map(([key, value]) => (
     <Slider
@@ -27,13 +17,15 @@ export default function TimerLengthSliders() {
       minValue={1}
       defaultValue={value}
       className="w-full"
-      onChange={(e) => {
+      onChangeEnd={(e) => {
         const newTimerLength = {
           ...timerLength,
           [key]: e,
         };
-        setTempLength(newTimerLength);
+        saveToLocalStorage(newTimerLength, timerSettings, "timerSettings", "timerLength", setTimerSettings);
+
       }}
+
     />
   ));
   return (

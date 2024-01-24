@@ -2,38 +2,48 @@ import Draggable from "react-draggable";
 import SpotifyWidget from "./SpotifyWidget";
 import { useContext } from "react";
 import { settingsContext } from "./SettingsContext";
-import { faExpand, faCompress, faLock, faLockOpen } from "@fortawesome/free-solid-svg-icons";
+import { faExpand, faCompress, faLock, faLockOpen, faArrowsUpDownLeftRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Tooltip } from "@nextui-org/react";
 import { saveToLocalStorage } from "../lib/settings";
 
 export default function SpotifyDraggable() {
-  const { spotifyPlaylist, isSpotifyExpanded, isSpotifyLocked } = useContext(settingsContext);
+  const { musicPlayerSettings, isSpotifyLocked } = useContext(settingsContext);
+  const { spotifyPlaylist, isExpanded, isHidden } = musicPlayerSettings;
+
+  if (isHidden) return "";
+
   return (
     <Draggable bounds="parent" cancel="button" disabled={isSpotifyLocked}>
       <div className={`
-        group p-5 bottom-0 left-0 right-0 fixed w-fit h-fit cursor-move border border-transparent rounded-lg
-        ${isSpotifyLocked ? "" : "hover:border-[rgba(255,255,255,0.1)]"}
+        group fixed bottom-0 left-0  p-5 w-fit h-fit cursor-move border border-transparent rounded-lg opacity-95 transition-opacity ease-in
+        ${isSpotifyLocked ? "" : "hover:opacity-100"}
       `}>
-        <div className={`absolute top-0 right-0 w-full ${isSpotifyExpanded ? "h-[50px]" : "h-[15px]"}`}></div>
-        <SpotifyWidget link={`https://open.spotify.com/playlist/${spotifyPlaylist.id}`} wide={!isSpotifyExpanded} />
-        <SpotifyQuickSettings isSpotifyExpanded={isSpotifyExpanded} isSpotifyLocked={isSpotifyLocked} />
+        <div className={`absolute top-0 right-0 w-full ${isExpanded ? "h-[50px]" : "h-[15px]"}`} />
+        <SpotifyWidget link={`https://open.spotify.com/playlist/${spotifyPlaylist.id}`} wide={!isExpanded} classNames="group-hover:drop-shadow-lg" />
+        <SpotifyQuickSettings isSpotifyExpanded={isExpanded} isSpotifyLocked={isSpotifyLocked} />
       </div>
     </Draggable>
   );
 }
 
 function SpotifyQuickSettings({ isSpotifyExpanded, isSpotifyLocked }: SpotifyQuickSettingsProps) {
-  const { setIsSpotifyExpanded, setIsSpotifyLocked } = useContext(settingsContext);
+  const { musicPlayerSettings, setMusicPlayerSettings, setIsSpotifyLocked } = useContext(settingsContext);
+  const { isExpanded } = musicPlayerSettings;
+
   return (
-    <div className="group-hover:opacity-70 opacity-0 text-white transition-opacity ease-in-out grid gap-1 absolute top-0 -right-7">
-      <Tooltip placement="right-end" classNames={{content:"text-white bg-[rgba(255,255,255,0.5)]"}} content={isSpotifyExpanded ? "expanded" : "collapsed"}>
-        <button onClick={() => saveToLocalStorage(!isSpotifyExpanded, "isSpotifyExpanded", setIsSpotifyExpanded)}>
-          <FontAwesomeIcon icon={isSpotifyExpanded ? faExpand : faCompress} />
+    <div className="group-hover:opacity-70 opacity-0 text-default-100 transition-opacity ease-in-out grid gap-1 absolute top-5 -right-2">
+      <button className="pointer-events-none">
+        <FontAwesomeIcon icon={faArrowsUpDownLeftRight} />
+      </button>
+
+      <Tooltip placement="right-end" classNames={{ content: "text-default-100 bg-[rgba(255,255,255,0.5)]" }} content={isSpotifyExpanded ? "expanded" : "collapsed"}>
+        <button onClick={() => saveToLocalStorage(!isExpanded, musicPlayerSettings, "musicPlayerSettings", "isExpanded", setMusicPlayerSettings)}>
+          <FontAwesomeIcon icon={isExpanded ? faExpand : faCompress} />
         </button>
       </Tooltip>
 
-      <Tooltip placement="right-end" classNames={{content:"text-white bg-[rgba(255,255,255,0.5)]"}} content={isSpotifyLocked ? "locked" : "unlocked"}>
+      <Tooltip placement="right-end" classNames={{ content: "text-default-100 bg-[rgba(255,255,255,0.5)]" }} content={isSpotifyLocked ? "locked" : "unlocked"}>
         <button onClick={() => setIsSpotifyLocked((prev: boolean) => !prev)} >
           <FontAwesomeIcon icon={isSpotifyLocked ? faLock : faLockOpen} />
         </button>

@@ -2,58 +2,54 @@
 
 import { useEffect, useState } from "react";
 import { settingsContext } from "./SettingsContext";
-import { ChildrenProps, SettingsContextProps, TimerLengthProps, TimerSize, DataProps } from "../lib/types";
-import { VIDEOS_DATA as videos, TIMER_SIZES_DATA as timerSizes, SPOTIFY_PLAYLIST_DATA as playlists, DEFAULT_TIMER_DATA as defaultTimer, AMBIENT_SOUNDS_DATA as ambientSounds } from "../lib/data";
+import { ChildrenProps, SettingsContextProps, TimerSettings, VideoSettings, MusicPlayerSettings, AmbienceSettings } from "../lib/types";
 import { getLocalStorageItem } from "../lib/settings";
+import { getDefaultSettings } from "../lib/data";
 
 export default function SettingsProvider({ children }: ChildrenProps) {
-  const [timerLength, setTimerLength] = useState<TimerLengthProps>(defaultTimer);
-  const [timerSize, setTimerSize] = useState<TimerSize>(timerSizes[0]);
+  const [timerSettings, setTimerSettings] = useState<TimerSettings>(getDefaultSettings().timer);
+  const [videoSettings, setVideoSettings] = useState<VideoSettings>(getDefaultSettings().video);
+  const [musicPlayerSettings, setMusicPlayerSettings] = useState<MusicPlayerSettings>(getDefaultSettings().musicPlayer);
+  const [ambienceSettings, setAmbienceSettings] = useState<AmbienceSettings>(getDefaultSettings().ambience);
+  // separate states that are not saved to local storage
   const [isTimerLocked, setIsTimerLocked] = useState<boolean>(false);
-  const [videoBackground, setVideoBackground] = useState<DataProps>(videos[4]);
-  const [spotifyPlaylist, setSpotifyPlaylist] = useState<DataProps>(playlists[0]);
-  const [isSpotifyExpanded, setIsSpotifyExpanded] = useState<boolean>(true);
   const [isSpotifyLocked, setIsSpotifyLocked] = useState<boolean>(false);
-  const [currentSound, setCurrentSound] = useState(ambientSounds[0]);
+  const [isAmbientLocked, setIsAmbientLocked] = useState<boolean>(false);
 
+  const [showAlert, setShowAlert] = useState<boolean>(false);
 
   useEffect(() => {
-    const localTimeLength = getLocalStorageItem("timerLength") || defaultTimer;
-    const localTimerSize = getLocalStorageItem("timerSize") || timerSizes[0];
-    const localVideoBackground = getLocalStorageItem("videoBackground") || videos[4];
-    const localSpotifyPlaylist = getLocalStorageItem("spotifyPlaylist") || playlists[0];
-    const localIsSpotifyExpanded = getLocalStorageItem("isSpotifyExpanded");
-    const localCurrentSound = getLocalStorageItem("currentSound") || ambientSounds[0];
+    const storageAmbienceSettings = getLocalStorageItem("ambienceSettings") || getDefaultSettings().ambience;
+    const storageTimerSettings = getLocalStorageItem("timerSettings") || getDefaultSettings().timer;
+    const storageVideoSettings = getLocalStorageItem("videoSettings") || getDefaultSettings().video;
+    const storageMusicPlayerSettings = getLocalStorageItem("musicPlayerSettings") || getDefaultSettings().musicPlayer;
 
-    setTimerLength(localTimeLength);
-    setTimerSize(localTimerSize);
-    setVideoBackground(localVideoBackground);
-    setSpotifyPlaylist(localSpotifyPlaylist);
-    setIsSpotifyExpanded(localIsSpotifyExpanded);
-    setCurrentSound(localCurrentSound);
-  }, [setTimerLength, setTimerSize, setVideoBackground, setSpotifyPlaylist, setIsSpotifyExpanded, setCurrentSound]);
+    setAmbienceSettings(storageAmbienceSettings);
+    setTimerSettings(storageTimerSettings);
+    setVideoSettings(storageVideoSettings);
+    setMusicPlayerSettings(storageMusicPlayerSettings);
 
-
+  }, []);
 
   return (
     <settingsContext.Provider value={{
-      timerLength,
-      setTimerLength,
-      timerSize,
-      setTimerSize,
-      videoBackground,
-      setVideoBackground,
       isTimerLocked,
       setIsTimerLocked,
-      spotifyPlaylist,
-      setSpotifyPlaylist,
-      isSpotifyExpanded,
-      setIsSpotifyExpanded,
       isSpotifyLocked,
       setIsSpotifyLocked,
-      currentSound,
-      setCurrentSound
-    } as SettingsContextProps}>
+      isAmbientLocked,
+      setIsAmbientLocked,
+      ambienceSettings,
+      setAmbienceSettings,
+      timerSettings,
+      setTimerSettings,
+      videoSettings,
+      setVideoSettings,
+      musicPlayerSettings,
+      setMusicPlayerSettings,
+      showAlert,
+      setShowAlert,
+    } as SettingsContextProps | any}>
       {children}
     </settingsContext.Provider>
   );

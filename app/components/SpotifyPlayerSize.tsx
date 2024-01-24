@@ -4,14 +4,15 @@ import { settingsContext } from "./SettingsContext";
 import { saveToLocalStorage } from "../lib/settings";
 
 export default function SpotifyPlayerSize() {
-  const { isSpotifyExpanded, setIsSpotifyExpanded } = useContext(settingsContext);
+  const { musicPlayerSettings, setMusicPlayerSettings} = useContext(settingsContext);
+  const { isExpanded } = musicPlayerSettings;
 
   return (
     <Switch
       aria-label="Expand Player"
-      isSelected={isSpotifyExpanded}
+      isSelected={isExpanded}
       className="max-w-full flex-row-reverse justify-between"
-      onValueChange={() => saveToLocalStorage(!isSpotifyExpanded, "isSpotifyExpanded", setIsSpotifyExpanded)}
+      onValueChange={() => saveToLocalStorage(!isExpanded, musicPlayerSettings, "musicPlayerSettings", "isExpanded", setMusicPlayerSettings)}
 
     >
       <label className="text-small">Expand Player</label>
