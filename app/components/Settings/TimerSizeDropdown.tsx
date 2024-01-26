@@ -1,8 +1,8 @@
 import { Select, SelectItem } from "@nextui-org/react";
 import { useContext, useEffect, useRef, useState } from "react";
-import { settingsContext } from "./SettingsContext";
-import { timerSizes } from "../lib/data";
-import { saveToLocalStorage } from "../lib/settings";
+import { settingsContext } from "../SettingsContext";
+import { timerSizes } from "../../lib/data";
+import { saveToLocalStorage } from "../../lib/settings";
 
 export default function TimerSizeDropdown() {
   const { timerSettings, setTimerSettings } = useContext(settingsContext);

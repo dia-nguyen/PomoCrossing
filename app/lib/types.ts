@@ -24,6 +24,8 @@ export interface SettingsContextProps {
   setMusicPlayerSettings: ({ }) => void;
   showAlert: boolean;
   setShowAlert:({}) => void;
+  isBreaktime: boolean,
+  setIsBreakTime: ({}) => void;
 }
 
 export interface TimerLengthProps {

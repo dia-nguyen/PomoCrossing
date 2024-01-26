@@ -1,11 +1,11 @@
 import Draggable from "react-draggable";
 import SpotifyWidget from "./SpotifyWidget";
 import { useContext } from "react";
-import { settingsContext } from "./SettingsContext";
+import { settingsContext } from "../SettingsContext";
 import { faExpand, faCompress, faLock, faLockOpen, faArrowsUpDownLeftRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Tooltip } from "@nextui-org/react";
-import { saveToLocalStorage } from "../lib/settings";
+import { saveToLocalStorage } from "../../lib/settings";
 
 export default function SpotifyDraggable() {
   const { musicPlayerSettings, isSpotifyLocked } = useContext(settingsContext);

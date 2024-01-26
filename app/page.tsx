@@ -1,15 +1,14 @@
 "use client";
 
 import { NextUIProvider } from "@nextui-org/react";
-import PomodoroTimerDraggable from "./components/PomodoroTimerDraggable";
-import Settings from "./components/Settings";
+import PomodoroTimerDraggable from "./components/Timer/PomodoroTimerDraggable";
+import Settings from "./components/Settings/Settings";
 import SettingsProvider from "./components/SettingsProvider";
-import YoutubeBackground from "./components/YoutubeBackground";
-import SpotifyDraggable from "./components/SpotifyDraggable";
-import AmbientSounds from "./components/AmbientSounds";
-import { useEffect, useState } from "react";
-import AmbientWidgetDraggable from "./components/AmbientWidgetDraggable";
-import Alert from "./components/Alert";
+import YoutubeBackground from "./components/YoutubeBackground/YoutubeBackground";
+import SpotifyDraggable from "./components/Spotify/SpotifyDraggable";
+import AmbientSounds from "./components/AmbientSounds/AmbientSounds";
+import DialogueModal from "./components/DialogueBubble/DialogueBubble";
+import AmbientWidgetDraggable from "./components/AmbientSounds/AmbientWidgetDraggable";
 
 export default function App() {
 
@@ -17,8 +16,8 @@ export default function App() {
     <NextUIProvider>
       <main className="w-full h-screen grid fixed bg-black">
         <SettingsProvider>
+          <DialogueModal/>
           <PomodoroTimerDraggable />
-          <Alert/>
           <YoutubeBackground/>
           <Settings />
           <AmbientWidgetDraggable/>

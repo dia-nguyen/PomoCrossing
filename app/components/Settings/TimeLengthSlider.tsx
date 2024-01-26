@@ -1,8 +1,8 @@
 import { Slider } from "@nextui-org/react";
 import { useContext } from "react";
-import { settingsContext } from "./SettingsContext";
-import { formatTimerLabel } from "../lib/helpers";
-import { saveToLocalStorage } from "../lib/settings";
+import { settingsContext } from "../SettingsContext";
+import { formatTimerLabel } from "../../lib/helpers";
+import { saveToLocalStorage } from "../../lib/settings";
 
 export default function TimerLengthSliders() {
   const { timerSettings, setTimerSettings } = useContext(settingsContext);

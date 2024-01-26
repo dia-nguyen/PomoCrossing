@@ -1,7 +1,7 @@
 import { Switch } from "@nextui-org/react";
 import { useContext } from "react";
-import { settingsContext } from "./SettingsContext";
-import { saveToLocalStorage } from "../lib/settings";
+import { settingsContext } from "../SettingsContext";
+import { saveToLocalStorage } from "../../lib/settings";
 
 export default function TimerExpandToggle() {
   const { timerSettings, setTimerSettings } = useContext(settingsContext);

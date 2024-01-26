@@ -1,8 +1,8 @@
 import { Select, SelectItem, Tooltip } from "@nextui-org/react";
 import { useContext, useEffect, useRef, useState } from "react";
-import { settingsContext } from "./SettingsContext";
-import { playlists } from "../lib/data";
-import { saveToLocalStorage } from "../lib/settings";
+import { settingsContext } from "../SettingsContext";
+import { playlists } from "../../lib/data";
+import { saveToLocalStorage } from "../../lib/settings";
 
 export default function SpotifyPlaylistDropdown() {
   const { musicPlayerSettings, setMusicPlayerSettings } = useContext(settingsContext);

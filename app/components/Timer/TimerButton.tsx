@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { settingsContext } from "./SettingsContext";
+import { settingsContext } from "../SettingsContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlay, faPause, faRotateRight } from "@fortawesome/free-solid-svg-icons";
-import { HandleClickType } from "../lib/types";
+import { HandleClickType } from "../../lib/types";
 
 export default function TimerButton({ handleClick, label }: TimerButtonProps) {
   const { timerSettings } = useContext(settingsContext);

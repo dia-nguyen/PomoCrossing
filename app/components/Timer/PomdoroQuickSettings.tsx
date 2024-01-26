@@ -1,34 +1,11 @@
-import { useContext } from "react";
-import { settingsContext } from "./SettingsContext";
-import Draggable from "react-draggable";
-import PomodoroWidget from "./PomodoroWidget";
-import { Button, Tooltip } from "@nextui-org/react";
+import { Tooltip } from "@nextui-org/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLock, faLockOpen, faArrowsUpDownLeftRight, faExpand, faCompress } from "@fortawesome/free-solid-svg-icons";
-import { saveToLocalStorage } from "../lib/settings";
+import { saveToLocalStorage } from "../../lib/settings";
+import { useContext } from "react";
+import { settingsContext } from "../SettingsContext";
 
-/**
- * PomodoroTimer Component
-*
-* Displays Pomodoro Timer
-*
-*
-*/
-export default function PomodoroTimerDraggable() {
-  const { timerSettings, isTimerLocked } = useContext(settingsContext);
-  const { timerSize } = timerSettings;
-  return (
-    <Draggable cancel="button" bounds="parent" disabled={isTimerLocked}>
-      <div className={`group z-10 p-5 rounded-lg opacity-95 transition-opacity transition-text-shadow ease-in-out ${isTimerLocked ? "" : "hover:opacity-100 hover-text-shadow"} border border-transparent text-default-100 text-shadow place-self-center cursor-move text-${timerSize.value === "small" ? "left" : "center"}`}>
-        <PomodoroWidget />
-        <PomodoroQuickSettings />
-      </div>
-    </Draggable>
-  );
-}
-
-
-function PomodoroQuickSettings() {
+export default function PomodoroQuickSettings() {
   const { isTimerLocked, setIsTimerLocked, timerSettings, setTimerSettings } = useContext(settingsContext);
   const { isExpanded } = timerSettings;
   return (

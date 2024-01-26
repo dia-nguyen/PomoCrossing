@@ -15,7 +15,7 @@ export default function SettingsProvider({ children }: ChildrenProps) {
   const [isTimerLocked, setIsTimerLocked] = useState<boolean>(false);
   const [isSpotifyLocked, setIsSpotifyLocked] = useState<boolean>(false);
   const [isAmbientLocked, setIsAmbientLocked] = useState<boolean>(false);
-
+  const [isBreaktime, setIsBreakTime] = useState<boolean>(false);
   const [showAlert, setShowAlert] = useState<boolean>(false);
 
   useEffect(() => {
@@ -49,6 +49,8 @@ export default function SettingsProvider({ children }: ChildrenProps) {
       setMusicPlayerSettings,
       showAlert,
       setShowAlert,
+      isBreaktime,
+      setIsBreakTime
     } as SettingsContextProps | any}>
       {children}
     </settingsContext.Provider>

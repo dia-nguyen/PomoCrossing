@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, useEffect, useContext, useCallback } from "react";
-import { settingsContext } from "./SettingsContext";
-import { formatTime } from "../lib/helpers";
+import { settingsContext } from "../SettingsContext";
+import { formatTime } from "../../lib/helpers";
 import Timer from "./Timer";
-import { ReadableTimeProps } from "../lib/types";
+import { ReadableTimeProps } from "../../lib/types";
 import useSound from "use-sound";
 import TimerButton from "./TimerButton";
 import TimerLabel from "./TimerLabel";
-import Alert from "./Alert";
 
 /**
  * PomodoroTimer Component
@@ -18,11 +17,10 @@ import Alert from "./Alert";
 *
 */
 export default function PomodoroWidget() {
-  const { timerSettings, setShowAlert } = useContext(settingsContext);
+  const { timerSettings, setShowAlert, isBreaktime, setIsBreakTime } = useContext(settingsContext);
   const { isExpanded, timerLength } = timerSettings;
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
-  const [isBreaktime, setIsBreakTime] = useState<boolean>(false);
   const [countdownTime, setCountdownTime] = useState<number>(timerLength.focus); // in ms
   const [playAlert] = useSound("/tones/animal_crossing_beep.mp3");
 
@@ -38,6 +36,10 @@ export default function PomodoroWidget() {
 
   const isLongbreak = cyclesCompleted > 0 && cyclesCompleted % 3 === 0;
 
+  const toggleBreaktime = useCallback(() => {
+    setIsBreakTime((prev: boolean) => !prev);
+  }, [setIsBreakTime]);
+
   useEffect(() => {
     let targetTime = new Date().getTime() + countdownTime * 60000 + 1000;
 
@@ -48,8 +50,8 @@ export default function PomodoroWidget() {
 
         if (timeRemaining <= 0) {
           playAlert();
-          clearInterval(countDown);
           setShowAlert(true);
+          clearInterval(countDown);
           if (!isBreaktime) {
             setCyclesCompleted((prev: number) => prev += 1);
           }
@@ -63,7 +65,7 @@ export default function PomodoroWidget() {
         clearInterval(countDown);
       };
     }
-  }, [countdownTime, isCountingDown, isBreaktime, playAlert]);
+  }, [countdownTime, isCountingDown, isBreaktime, playAlert, setShowAlert, toggleBreaktime]);
 
   const pauseTimer = () => {
     setIsCountingDown(false);
@@ -73,9 +75,6 @@ export default function PomodoroWidget() {
     setIsCountingDown(true);
   };
 
-  const toggleBreaktime = () => {
-    setIsBreakTime(prev => !prev);
-  };
 
   const resetTimer = useCallback(() => {
     if (isBreaktime) {

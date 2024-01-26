@@ -1,9 +1,9 @@
 import useSound from "use-sound";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Button, Popover, PopoverContent, PopoverTrigger, Select, SelectItem, Slider } from "@nextui-org/react";
-import { ambientSounds } from "../lib/data";
-import { saveToLocalStorage } from "../lib/settings";
-import { settingsContext } from "./SettingsContext";
+import { ambientSounds } from "../../lib/data";
+import { saveToLocalStorage } from "../../lib/settings";
+import { settingsContext } from "../SettingsContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPause, faPlay, faVolumeLow, faVolumeOff } from "@fortawesome/free-solid-svg-icons";
 import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons/faVolumeHigh";

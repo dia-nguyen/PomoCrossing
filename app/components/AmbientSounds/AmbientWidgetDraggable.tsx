@@ -1,10 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import Draggable from "react-draggable";
-import { settingsContext } from "./SettingsContext";
+import { settingsContext } from "../SettingsContext";
 import AmbientSounds from "./AmbientSounds";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Tooltip } from "@nextui-org/react";
-import { faLock, faLockOpen, faArrowsUpDownLeftRight, faExpand, faCompress } from "@fortawesome/free-solid-svg-icons";
+import { faLock, faLockOpen, faArrowsUpDownLeftRight } from "@fortawesome/free-solid-svg-icons";
 
 
 export default function AmbientWidgetDraggable() {
@@ -18,6 +18,7 @@ export default function AmbientWidgetDraggable() {
     }, 500);
   });
 
+  if(isHidden) return "";
   return (
     <Draggable cancel="#no-drag" bounds="parent">
       <div className={`group

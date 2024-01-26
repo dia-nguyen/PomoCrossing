@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { settingsContext } from "./SettingsContext";
+import { settingsContext } from "../SettingsContext";
 
 export default function YoutubeBackground() {
   const { videoSettings } = useContext(settingsContext);
