@@ -54,7 +54,7 @@ export default function PomodoroTimer() {
       }
       toggleBreaktime();
     }
-  }, [setCyclesCompleted, alert, timeRemaining, toggleBreaktime]);
+  }, [setCyclesCompleted, timeRemaining, toggleBreaktime, playAlert]);
 
   // ensure it stops counting down everytime the timerLengths change
   useEffect(() => {
