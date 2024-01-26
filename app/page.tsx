@@ -14,14 +14,14 @@ export default function App() {
 
   return (
     <NextUIProvider>
-      <main className="w-full h-screen grid fixed bg-black">
+      <main className="w-full h-screen grid fixed bg-primary-800">
         <SettingsProvider>
           <DialogueModal/>
           <PomodoroTimerDraggable />
-          <YoutubeBackground/>
           <Settings />
           <AmbientWidgetDraggable/>
           <SpotifyDraggable/>
+          <YoutubeBackground/>
         </SettingsProvider>
       </main>
     </NextUIProvider>

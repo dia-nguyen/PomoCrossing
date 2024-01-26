@@ -12,6 +12,7 @@ const config: Config = {
     'text-11xl',
     'text-10xl',
     'text-9xl',
+    'text-8xl',
     'text-7xl',
     'text-6xl',
     'text-5xl',

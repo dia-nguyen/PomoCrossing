@@ -55,8 +55,7 @@ export type TimerSize = {
 };
 
 export interface ReadableTimeProps {
-  min: string;
-  sec: string;
+  time: string;
 }
 
 export type HandleClickType = () => void;

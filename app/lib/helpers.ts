@@ -5,6 +5,7 @@
  * @returns {Object} - Formatted time as an object with 'min' and 'sec' properties.
  */
 
+
 export function formatTime(ms: number) {
   const minutes = Math.floor(ms / 60000);
   const seconds = Math.floor((ms % 60000) / 1000);

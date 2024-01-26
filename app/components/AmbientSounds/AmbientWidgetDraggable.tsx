@@ -9,7 +9,7 @@ import { faLock, faLockOpen, faArrowsUpDownLeftRight } from "@fortawesome/free-s
 
 export default function AmbientWidgetDraggable() {
   const { ambienceSettings } = useContext(settingsContext);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const { isHidden } = ambienceSettings;
 
   useEffect(() => {

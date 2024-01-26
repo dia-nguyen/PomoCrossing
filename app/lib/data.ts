@@ -18,9 +18,10 @@ export const timerSizes: TimerSize[] = [
 ];
 
 export const playlists: DataProps[] = [
+  { label: "New Horizons", value: "new-horizons", id: "4V4srZRQkxBs6iUg4llNBI?si=a609196564884645" },
   { label: "Coffee Shop", value: "ac-coffee-shop", id: "1fvxdFJ4gMaLEsC4hsgzF9?si=9e76e410a546420d" },
   { label: "Study Time", value: "ac-study-time", id: "1KChw2emot79vRiD0zwaVD?si=4042153e7bea48c8" },
-  { label: "Lofi", value: "ac-lofi", id: "6RVYRIHf8lNXkZ84VYXUXa?si=cf430d392dfa4afd" }
+  { label: "Lofi", value: "ac-lofi", id: "6RVYRIHf8lNXkZ84VYXUXa?si=cf430d392dfa4afd" },
 ];
 
 export const defaultTimer = {
@@ -41,7 +42,7 @@ export const getDefaultSettings = () => {
   return {
     timer: {
       timerLength: defaultTimer,
-      timerSize: timerSizes[0],
+      timerSize: timerSizes[2],
       isExpanded: true,
     },
     video: {

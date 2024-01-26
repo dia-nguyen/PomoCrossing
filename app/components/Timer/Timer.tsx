@@ -2,14 +2,14 @@ import { useContext } from "react";
 import { settingsContext } from "../SettingsContext";
 import { ReadableTimeProps } from "../../lib/types";
 
-export default function Timer({ time }: { time: ReadableTimeProps; }) {
+export default function Timer({ time }: { time: string; }) {
   const { timerSettings } = useContext(settingsContext);
   const { timerSize } = timerSettings;
 
   const sizeClasses = {
-    "xlarge": "11xl leading-tight",
-    "large": "10xl leading-none",
-    "default": "9xl",
+    "xlarge": "10xl leading-tight",
+    "large": "9xl leading-none",
+    "default": "8xl",
     "medium": "7xl",
     "small": "6xl",
   };
@@ -18,7 +18,7 @@ export default function Timer({ time }: { time: ReadableTimeProps; }) {
 
   return (
     <span className={`flex tabular-nums`}>
-      <div className={`text-${sizeClass}`}> {time.min}:{time.sec}</div>
+      <div className={`text-${sizeClass}`}>{time}</div>
     </span>
   );
 }

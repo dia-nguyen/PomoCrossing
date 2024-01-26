@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useContext, useCallback } from "react";
 import { settingsContext } from "../SettingsContext";
-import { formatTime } from "../../lib/helpers";
 import Timer from "./Timer";
-import { ReadableTimeProps } from "../../lib/types";
 import useSound from "use-sound";
 import TimerButton from "./TimerButton";
 import TimerLabel from "./TimerLabel";
+import useCountdown from "@/app/lib/hooks";
+import { Spinner } from "@nextui-org/react";
 
 /**
  * PomodoroTimer Component
@@ -15,57 +15,18 @@ import TimerLabel from "./TimerLabel";
 * Displays Pomodoro Timer
 *
 *
-*/
-export default function PomodoroWidget() {
+**/
+
+export default function PomodoroTimer() {
   const { timerSettings, setShowAlert, isBreaktime, setIsBreakTime } = useContext(settingsContext);
-  const { isExpanded, timerLength } = timerSettings;
-  const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
+  const { timerLength, isExpanded } = timerSettings;
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
-  const [countdownTime, setCountdownTime] = useState<number>(timerLength.focus); // in ms
-  const [playAlert] = useSound("/tones/animal_crossing_beep.mp3");
-
-  const DEFAULT_TIMER = {
-    min: (countdownTime < 10 ? "0" : "") + (countdownTime).toString(),
-    sec: "00",
-  };
-
-  const [time, setTime] = useState<ReadableTimeProps>({
-    min: DEFAULT_TIMER.min,
-    sec: DEFAULT_TIMER.sec,
-  });
+  const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [alertSound] = useSound("/tones/animal_crossing_beep.mp3");
 
   const isLongbreak = cyclesCompleted > 0 && cyclesCompleted % 3 === 0;
-
-  const toggleBreaktime = useCallback(() => {
-    setIsBreakTime((prev: boolean) => !prev);
-  }, [setIsBreakTime]);
-
-  useEffect(() => {
-    let targetTime = new Date().getTime() + countdownTime * 60000 + 1000;
-
-    if (isCountingDown) {
-      const countDown = setInterval(() => {
-        const currentTime = new Date().getTime();
-        const timeRemaining = Math.max(targetTime - currentTime);
-
-        if (timeRemaining <= 0) {
-          playAlert();
-          setShowAlert(true);
-          clearInterval(countDown);
-          if (!isBreaktime) {
-            setCyclesCompleted((prev: number) => prev += 1);
-          }
-          toggleBreaktime();
-          return;
-        }
-
-        setTime(formatTime(timeRemaining));
-      }, 1000);
-      return () => {
-        clearInterval(countDown);
-      };
-    }
-  }, [countdownTime, isCountingDown, isBreaktime, playAlert, setShowAlert, toggleBreaktime]);
+  const timeRemaining = useCountdown(timerLength, isCountingDown, isBreaktime, isLongbreak);
 
   const pauseTimer = () => {
     setIsCountingDown(false);
@@ -75,43 +36,46 @@ export default function PomodoroWidget() {
     setIsCountingDown(true);
   };
 
+  const toggleBreaktime = useCallback(() => {
+    setIsBreakTime((prev: boolean) => !prev);
+  }, [setIsBreakTime]);
 
-  const resetTimer = useCallback(() => {
-    if (isBreaktime) {
-      setCountdownTime(timerLength.shortBreak);
-      if (isLongbreak) {
-        setCountdownTime(timerLength.longBreak);
+  const playAlert = useCallback(() => {
+    alertSound();
+    setShowAlert(true);
+  }, [alertSound, setShowAlert]);
+
+  useEffect(() => {
+    if (timeRemaining === "00 : 00") {
+      playAlert();
+      setIsCountingDown(false);
+      if (!isBreaktime) {
+        setCyclesCompleted((prev: number) => prev += 1);
       }
-    } else {
-      setCountdownTime(timerLength.focus);
+      toggleBreaktime();
     }
-  }, [isBreaktime, isLongbreak, timerLength]);
+  }, [setCyclesCompleted, alert, timeRemaining, toggleBreaktime]);
 
+  // ensure it stops counting down everytime the timerLengths change
   useEffect(() => {
-    // Move setTime and setIsCountingDown logic here
-    setTime({
-      min: DEFAULT_TIMER.min,
-      sec: DEFAULT_TIMER.sec
-    });
     setIsCountingDown(false);
-  }, [countdownTime, DEFAULT_TIMER.min, DEFAULT_TIMER.sec]);
+  }, [timerLength]);
 
 
   useEffect(() => {
-    resetTimer();
-  }, [isBreaktime, timerLength, resetTimer]);
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
+  });
 
+  if (isLoading) return <Spinner />;
   return (
-    <>
+    <div className={`${isExpanded ? "" : "flex items-center"}`} >
       {isExpanded && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak} />)}
-      <div className={`${isExpanded ? "" : "flex items-center"}`} >
-        <Timer time={time} />
-        <TimerButton handleClick={isCountingDown ? pauseTimer : resumeTimer} label={`${isCountingDown ? "pause" : "start"}`} />
-        <TimerButton handleClick={toggleBreaktime} label="restart" />
-      </div>
-
-      {/* <div>completed: {cyclesCompleted}</div> */}
-    </>
+      <Timer time={timeRemaining} />
+      <TimerButton handleClick={isCountingDown ? pauseTimer : resumeTimer} label={`${isCountingDown ? "pause" : "start"}`} />
+      <TimerButton handleClick={toggleBreaktime} label="restart" />
+    </div>
   );
 }
 
