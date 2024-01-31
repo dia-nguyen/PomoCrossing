@@ -21,7 +21,7 @@ export default function AmbientWidgetDraggable() {
   if(isHidden) return "";
   return (
     <Draggable cancel="#no-drag" bounds="parent">
-      <div className={`group
+      <div className={`z-10 group
         fixed top-0 left-0 p-5 w-[340px] h-fit cursor-move border border-transparent rounded-lg text-default-100
         ${isHidden ? "" : "hover:drop-shadow-lg"}`}
       >

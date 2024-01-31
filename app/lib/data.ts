@@ -7,7 +7,12 @@ export const videos: DataProps[] = [
   { label: "Bakery", value: "bakery", id: "Dyz8QHwfluk" },
   { label: "Cafe", value: "cafe", id: "CBG0Px9oaWY" },
   { label: "Winter", value: "winter", id: "H1RidVTd2q4" },
+  { label: "Farming", value: "farming", id: "Y6uJH3ubEuY" },
+  { label: "Cozy Cabin", value: "cozy-cabin", id: "e15lUmCzvBc" },
+  { label: "Rainy Day", value: "rainy-day", id: "sqY_6uSPvPc" },
 ];
+
+
 
 export const timerSizes: TimerSize[] = [
   { label: "Extra Large", value: "xlarge" },

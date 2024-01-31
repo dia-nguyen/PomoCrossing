@@ -14,7 +14,7 @@ export default function AmbientSounds() {
   const { ambienceSettings, setAmbienceSettings } = useContext(settingsContext);
   const ambienceSettingsRef = useRef(ambienceSettings);
   const [value, setValue] = useState<any>(new Set([]));
-  const [playSound, { sound, stop }] = useSound(`${AMBIENT_URL}/${ambienceSettingsRef.current.currentSound.id}.mp3`);
+  const [playSound, { sound, stop }] = useSound(`${AMBIENT_URL}/${ambienceSettingsRef.current.currentSound.id}.mp3`,{ loop: true });
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentVolume, setCurrentVolume] = useState<number>(0.5);
 

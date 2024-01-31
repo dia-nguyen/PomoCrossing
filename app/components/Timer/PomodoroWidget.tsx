@@ -23,7 +23,7 @@ export default function PomodoroTimer() {
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [alertSound] = useSound("/tones/animal_crossing_beep.mp3", { loop: true });
+  const [alertSound] = useSound("/tones/animal_crossing_beep.mp3");
 
   const isLongbreak = cyclesCompleted > 0 && cyclesCompleted % 3 === 0;
   const timeRemaining = useCountdown(timerLength, isCountingDown, isBreaktime, isLongbreak);
