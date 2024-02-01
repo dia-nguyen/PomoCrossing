@@ -5,16 +5,6 @@ const nextConfig = {
   env: {
     AMBIENT_URL: process.env.AMBIENT_URL,
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'i.scdn.co',
-        port: '',
-        pathname: '/image/**',
-      },
-    ],
-  },
   reactStrictMode: false,
 }
 
