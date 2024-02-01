@@ -35,7 +35,7 @@ export default function TimerButton({ handleClick, label }: TimerButtonProps) {
   const collapsedSize = collapsedSizes[timerSize.value as keyof typeof collapsedSizes];
 
   return (
-    <button className={`text-${isExpanded ? expandSize : collapsedSize}`} onClick={() => handleClick()}>
+    <button className={`text-${isExpanded ? expandSize : collapsedSize}`} aria-label={label} onClick={() => handleClick()}>
       <FontAwesomeIcon icon={icon} className="drop-shadow-sm" />
     </button>
   );

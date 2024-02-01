@@ -10,16 +10,16 @@ export default function PomodoroQuickSettings() {
   const { isExpanded } = timerSettings;
   return (
     <div className="group-hover:opacity-80 opacity-0 text-default-100 transition-opacity ease-in-out grid gap-1 absolute top-0 -right-7">
-      <button className="pointer-events-none">
+      <div className="pointer-events-none">
         <FontAwesomeIcon icon={faArrowsUpDownLeftRight} />
-      </button>
+      </div>
       <Tooltip placement="right-end" classNames={{ content: "text-default-100 bg-[rgba(255,255,255,0.5)]" }} content={isExpanded ? "expanded" : "collapsed"}>
-        <button onClick={() => saveToLocalStorage(!isExpanded, timerSettings, "timerSettings", "isExpanded", setTimerSettings)}>
+        <button onClick={() => saveToLocalStorage(!isExpanded, timerSettings, "timerSettings", "isExpanded", setTimerSettings)}  aria-label="Timer Expand">
           <FontAwesomeIcon icon={isExpanded ? faExpand : faCompress} />
         </button>
       </Tooltip>
       <Tooltip placement="right-end" classNames={{ content: "text-default-100 bg-[rgba(255,255,255,0.5)]" }} content={isTimerLocked ? "locked" : "unlocked"}>
-        <button onClick={() => setIsTimerLocked((prev: boolean) => !prev)}>
+        <button onClick={() => setIsTimerLocked((prev: boolean) => !prev)}  aria-label="Timer Lock">
           <FontAwesomeIcon icon={isTimerLocked ? faLock : faLockOpen} />
         </button>
       </Tooltip>

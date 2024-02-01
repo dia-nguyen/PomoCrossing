@@ -38,11 +38,11 @@ function AmbientQuickSettings() {
 
   return (
     <div className="group-hover:opacity-80 opacity-0 text-default-100 transition-opacity ease-in-out grid gap-1 absolute top-3 -right-3">
-      <button className="pointer-events-none">
+      <div className="pointer-events-none">
         <FontAwesomeIcon icon={faArrowsUpDownLeftRight} />
-      </button>
+      </div>
       <Tooltip placement="right-end" classNames={{ content: "text-default-100 bg-[rgba(255,255,255,0.5)]" }} content={isAmbientLocked ? "locked" : "unlocked"}>
-        <button onClick={() => setIsAmbientLocked((prev: boolean) => !prev)}>
+        <button onClick={() => setIsAmbientLocked((prev: boolean) => !prev)} aria-label="Ambient Widget Lock">
           <FontAwesomeIcon icon={isAmbientLocked ? faLock : faLockOpen} />
         </button>
       </Tooltip>

@@ -12,16 +12,15 @@ const varelaRound = Varela_Round({
 export const viewport = {
   initialScale: 1,
   viewportFit: 'cover',
-  maximumScale: 1,
-  userScalable: 0
+  themeColor: "#02323b"
 };
 
 export const metadata: Metadata = {
-  title: 'My Pomodoro',
-  description: 'Simple Pomo App',
+  title: 'Pomo Crossing',
+  description: 'A cozy pomo app',
   manifest: '/manifest.json',
   appleWebApp: {
-    title: 'Pomo Web App',
+    title: 'Pomo Crossing',
     statusBarStyle: 'black-translucent',
   },
 };
@@ -33,6 +32,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/app-icons/favicon.ico" />
+      </head>
       <body className={`${varelaRound.className} acnh`}>{children}</body>
     </html>
   );

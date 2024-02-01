@@ -3,7 +3,17 @@ const prod = process.env.NODE_ENV === 'production'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: {
-    AMBIENT_URL: process.env.AMBIENT_URL
+    AMBIENT_URL: process.env.AMBIENT_URL,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'i.scdn.co',
+        port: '',
+        pathname: '/image/**',
+      },
+    ],
   },
   reactStrictMode: false,
 }

@@ -7,7 +7,6 @@ import useSound from "use-sound";
 import TimerButton from "./TimerButton";
 import TimerLabel from "./TimerLabel";
 import useCountdown from "@/app/lib/hooks";
-import { Spinner } from "@nextui-org/react";
 
 /**
  * PomodoroTimer Component
@@ -22,11 +21,11 @@ export default function PomodoroTimer() {
   const { timerLength, isExpanded } = timerSettings;
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [alertSound] = useSound("/tones/animal_crossing_beep.mp3");
 
   const isLongbreak = cyclesCompleted > 0 && cyclesCompleted % 3 === 0;
   const timeRemaining = useCountdown(timerLength, isCountingDown, isBreaktime, isLongbreak);
+  const END_TIME = "00:00";
 
   const pauseTimer = () => {
     setIsCountingDown(false);
@@ -46,7 +45,8 @@ export default function PomodoroTimer() {
   }, [alertSound, setShowAlert]);
 
   useEffect(() => {
-    if (timeRemaining === "00 : 00") {
+    document.title = `${timeRemaining} - Pomo Crossing` ;
+    if (timeRemaining === END_TIME) {
       playAlert();
       setIsCountingDown(false);
       if (!isBreaktime) {
@@ -62,13 +62,6 @@ export default function PomodoroTimer() {
   }, [timerLength]);
 
 
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 500);
-  });
-
-  if (isLoading) return <Spinner />;
   return (
     <div className={`${isExpanded ? "" : "flex items-center"}`} >
       {isExpanded && (<TimerLabel isBreaktime={isBreaktime} isLongbreak={isLongbreak} />)}
@@ -78,4 +71,3 @@ export default function PomodoroTimer() {
     </div>
   );
 }
-

@@ -6,7 +6,6 @@ import Settings from "./components/Settings/Settings";
 import SettingsProvider from "./components/SettingsProvider";
 import YoutubeBackground from "./components/YoutubeBackground/YoutubeBackground";
 import SpotifyDraggable from "./components/Spotify/SpotifyDraggable";
-import AmbientSounds from "./components/AmbientSounds/AmbientSounds";
 import DialogueModal from "./components/DialogueBubble/DialogueBubble";
 import AmbientWidgetDraggable from "./components/AmbientSounds/AmbientWidgetDraggable";
 

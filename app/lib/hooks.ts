@@ -34,7 +34,7 @@ function useCountdown(timerLength: TimerLengthProps, isCountingDown: boolean, is
   }, [isBreaktime, isLongbreak, timerLength]);
 
   const formattedTime = formatTime(timeRemaining);
-  return `${formattedTime.min} : ${formattedTime.sec}`;
+  return `${formattedTime.min}:${formattedTime.sec}`;
 }
 
 

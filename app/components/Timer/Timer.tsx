@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import { settingsContext } from "../SettingsContext";
-import { ReadableTimeProps } from "../../lib/types";
 
 export default function Timer({ time }: { time: string; }) {
   const { timerSettings } = useContext(settingsContext);
@@ -18,7 +17,7 @@ export default function Timer({ time }: { time: string; }) {
 
   return (
     <span className={`flex tabular-nums`}>
-      <div className={`text-${sizeClass}`}>{time}</div>
+      <div className={`tracking-wider text-${sizeClass}`}>{time}</div>
     </span>
   );
 }
