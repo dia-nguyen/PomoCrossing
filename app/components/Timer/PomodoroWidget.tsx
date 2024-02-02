@@ -18,7 +18,7 @@ import useCountdown from "@/app/lib/hooks";
 
 export default function PomodoroTimer() {
   const { timerSettings, setShowAlert, isBreaktime, setIsBreakTime } = useContext(settingsContext);
-  const { timerLength, isExpanded } = timerSettings;
+  const { timerLength, isExpanded, isAlertSoundEnabled, isAlertShowing } = timerSettings;
   const [isCountingDown, setIsCountingDown] = useState<boolean>(false);
   const [cyclesCompleted, setCyclesCompleted] = useState<number>(0);
   const [alertSound] = useSound("/tones/animal_crossing_beep.mp3");
@@ -40,9 +40,9 @@ export default function PomodoroTimer() {
   }, [setIsBreakTime]);
 
   const playAlert = useCallback(() => {
-    alertSound();
-    setShowAlert(true);
-  }, [alertSound, setShowAlert]);
+    if(isAlertSoundEnabled) alertSound();
+    if(isAlertShowing) setShowAlert(true);
+  }, [alertSound, setShowAlert, isAlertSoundEnabled]);
 
   useEffect(() => {
     document.title = `${timeRemaining} - Pomo Crossing` ;

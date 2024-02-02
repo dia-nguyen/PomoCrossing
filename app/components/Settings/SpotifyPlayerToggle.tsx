@@ -9,13 +9,13 @@ export default function SpotifyPlayerToggle() {
 
   return (
     <Switch
-      aria-label="Display Player"
+      aria-label="Display Spotify Player"
       isSelected={!isHidden}
       className="max-w-full flex-row-reverse justify-between"
       onValueChange={() => saveToLocalStorage(!isHidden, musicPlayerSettings, "musicPlayerSettings", "isHidden", setMusicPlayerSettings)}
 
     >
-      <label className="text-small">Display Player</label>
+      <label className="text-small">Spotify Widget</label>
     </Switch>
   );
 }

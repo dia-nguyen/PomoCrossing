@@ -1,6 +1,5 @@
 import type { Config } from 'tailwindcss';
 import { nextui } from '@nextui-org/react';
-
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -32,6 +31,7 @@ const config: Config = {
         'sm': '0px 0px 5px var(--tw-shadow-color)',
       },
       fontSize: {
+        '2xs': '0.7rem',
         '10xl': '10rem',
         '11xl': '11rem',
         '14xl': '14rem',
@@ -81,7 +81,8 @@ const config: Config = {
           },
           background: {
             DEFAULT: "#FFFBE7",
-          }
+          },
+          focus: "#04AFA6",
         },
       },
     }

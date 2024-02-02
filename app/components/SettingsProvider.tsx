@@ -50,7 +50,7 @@ export default function SettingsProvider({ children }: ChildrenProps) {
       showAlert,
       setShowAlert,
       isBreaktime,
-      setIsBreakTime
+      setIsBreakTime,
     } as SettingsContextProps | any}>
       {children}
     </settingsContext.Provider>

@@ -2,26 +2,61 @@
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Tabs, Tab } from "@nextui-org/react";
 import SettingsButton from "./SettingsButton";
 import TimerSizeDropdown from "./TimerSizeDropdown";
-import VideoTypeDropdown from "./VideoTypeDropdown";
 import TimerLengthSliders from "./TimeLengthSlider";
 import TimerDragLock from "./TimerDragLock";
-import SpotifyPlaylistDropdown from "./SpotifyPlaylistDropdown";
 import SpotifyPlayerSize from "./SpotifyPlayerSize";
 import SpotifyPlayerToggle from "./SpotifyPlayerToggle";
 import AmbientToggle from "./AmbientToggle";
 import TimerExpandToggle from "./TimerExpandToggle";
+import { faImages, faMusic, faStopwatch } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSpotify } from "@fortawesome/free-brands-svg-icons";
+import BackgroundSelect from "./BackgroundSelect";
+import TimerSoundAlertToggle from "./TimerSoundAlertToggle";
+import TimerDisplayAlertToggle from "./TimerDisplayAlertToggle";
+import SpotifyPlaylistSelect from "./SpotifyPlaylistSelect";
+import SpotifyNotice from "./SpotifyNotice";
+import SpotifyCustomPlaylistInput from "./SpotifyCustomPlaylistInput";
+
+
+const SETTINGS_ITEMS = [
+  {
+    title: "Timer",
+    icon: faStopwatch,
+    content: TimerSettings()
+  },
+  {
+    title: "Background",
+    icon: faImages,
+    content: BackgroundSettings(),
+  },
+  {
+    title: "Spotify",
+    icon: faSpotify,
+    content: SpotifySettings(),
+  },
+  {
+    title: "Ambient",
+    icon: faMusic,
+    content: SoundSettings(),
+  },
+];
+
 
 export default function Settings() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   return (
     <>
       <SettingsButton handleClick={() => onOpen()} />
-      <Modal backdrop="blur" isOpen={isOpen} onOpenChange={onOpenChange} size="sm" className="text-default-700"
+      <Modal backdrop="transparent" isOpen={isOpen} onOpenChange={onOpenChange} size="lg" className="text-default-700"
+        // isDismissable={false}
         classNames={{
-          backdrop: "backdrop-blur backdrop-saturate-100",
+          backdrop: "backdrop-saturate-100",
+          wrapper: "justify-end  h-full sm:p-5 p-2",
+          base: "m-0 mx-0 sm:mx-0 h-full"
         }}
       >
-        <ModalContent className="min-h-[470px]">
+        <ModalContent>
           {() => (
             <>
               <ModalHeader>Settings</ModalHeader>
@@ -41,37 +76,64 @@ export default function Settings() {
 export function SettingsTabs() {
   return (
     <Tabs aria-label="Settings" variant="underlined" fullWidth classNames={{ "panel": "grid gap-3" }}>
-      <Tab key="timer" title="Timer" >
-        <TimerLengthSliders />
-        <TimerDragLock />
-        <TimerExpandToggle />
-        <TimerSizeDropdown />
-      </Tab>
-
-      <Tab key="background" title="Background">
-        <VideoTypeDropdown />
-      </Tab>
-
-      <Tab key="playlist" title="Audio">
-        <p className="text-xs text-center py-4 border rounded">
-          To access full playlist <a className="text-green-500" href="https://accounts.spotify.com/en/login" target="_blank">login to Spotify</a> then refresh
-          <br />
-          <span className="text-neutral-400">
-            (Only available for premium users on Desktop)
-          </span>
-        </p>
-        <SpotifyPlaylistDropdown />
-        <SpotifyPlayerToggle />
-        <SpotifyPlayerSize />
-        <AmbientToggle />
-      </Tab>
-
-      <Tab key="about" title="About">
-        <div className="text-xs text-center">
-          <p>Youtube video loops by <a href="https://www.youtube.com/@ChillCrossingHour" target="_blank" className="text-primary">@ChillCrossingHour</a></p>
-        </div>
-      </Tab>
-
+      {SETTINGS_ITEMS.map((item) => (
+        <Tab key={item.title} title={
+          <div className="flex items-center space-x-2">
+            <FontAwesomeIcon icon={item.icon} />
+            <span className="hidden sm:block">{item.title}</span>
+          </div>
+        } >
+          {item.content}
+        </Tab>
+      ))}
     </Tabs>
+  );
+}
+
+
+function TimerSettings() {
+  return (
+    <>
+      <p className="text-default-300">Lengths</p>
+      <TimerLengthSliders />
+
+      <p className="text-default-300 mt-8">Display</p>
+      <TimerSizeDropdown />
+      <TimerDragLock />
+      <TimerExpandToggle />
+
+      <p className="text-default-300 mt-8">Notification</p>
+      <TimerSoundAlertToggle />
+      <TimerDisplayAlertToggle />
+
+    </>
+  );
+}
+
+function BackgroundSettings() {
+  return (
+    <>
+      <BackgroundSelect/>
+    </>
+  );
+}
+
+function SoundSettings() {
+  return (
+    <>
+      <AmbientToggle />
+    </>
+  );
+}
+
+function SpotifySettings() {
+  return (
+    <>
+      <SpotifyPlayerToggle />
+      <SpotifyPlayerSize />
+      <SpotifyCustomPlaylistInput/>
+      <SpotifyPlaylistSelect/>
+      <SpotifyNotice/>
+    </>
   );
 }

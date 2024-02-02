@@ -12,7 +12,7 @@ const varelaRound = Varela_Round({
 export const viewport = {
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: "#02323b"
+  themeColor: "#02323b",
 };
 
 export const metadata: Metadata = {

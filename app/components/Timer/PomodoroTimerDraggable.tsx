@@ -17,7 +17,7 @@ export default function PomodoroTimerDraggable() {
   const { timerSize } = timerSettings;
   return (
     <Draggable cancel="button" bounds="parent" disabled={isTimerLocked}>
-      <div className={`group z-10 p-5 rounded-lg opacity-95 transition-opacity transition-text-shadow ease-in-out ${isTimerLocked ? "" : "hover:opacity-100 hover-text-shadow"} border border-transparent text-default-100 text-shadow place-self-center cursor-move text-${timerSize.value === "small" ? "left" : "center"}`}>
+      <div className={`group z-10 p-5 rounded-lg opacity-95 transition-opacity transition-text-shadow ease-in-out ${isTimerLocked ? "" : "hover:opacity-100 hover-text-shadow"} border border-transparent text-default-100 text-shadow place-self-center cursor-move text-center`}>
         <PomodoroWidget />
         <PomodoroQuickSettings />
       </div>

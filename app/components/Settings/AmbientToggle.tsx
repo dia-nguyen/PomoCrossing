@@ -15,7 +15,7 @@ export default function AmbientToggle() {
       onValueChange={() => saveToLocalStorage(!isHidden, ambienceSettings, "ambienceSettings", "isHidden", setAmbienceSettings)}
 
     >
-      <label className="text-small">Display Ambient Widget</label>
+      <label className="text-small">Ambient Widget</label>
     </Switch>
   );
 }

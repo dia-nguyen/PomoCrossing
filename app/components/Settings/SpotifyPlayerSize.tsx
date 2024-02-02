@@ -9,13 +9,13 @@ export default function SpotifyPlayerSize() {
 
   return (
     <Switch
-      aria-label="Expand Player"
+      aria-label="Expand Spotify Player"
       isSelected={isExpanded}
       className="max-w-full flex-row-reverse justify-between"
       onValueChange={() => saveToLocalStorage(!isExpanded, musicPlayerSettings, "musicPlayerSettings", "isExpanded", setMusicPlayerSettings)}
 
     >
-      <label className="text-small">Expand Player</label>
+      <label className="text-small">Expand Spotify Player</label>
     </Switch>
   );
 }

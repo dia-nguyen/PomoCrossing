@@ -22,6 +22,7 @@ export default function AmbientSounds() {
     playSound();
     setIsPlaying(true);
   };
+
   const stopAmbientSound = useCallback(() => {
     sound.stop();
     setIsPlaying(false);

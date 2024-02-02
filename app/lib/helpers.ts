@@ -27,3 +27,37 @@ export function formatTimerLabel(label: string) {
     .replace(/([a-z])([A-Z])/g, '$1 $2') // Insert space before capital letters
     .replace(/^./, (str: string) => str.toUpperCase()); // Capitalize the first letter
 }
+
+/** Fetcher helper for useSWR */
+export async function fetcher(url: string) {
+  const response = await fetch(url);
+
+  // Check for successful HTTP status codes (e.g., 200)
+  if (!response.ok) {
+
+    if(response.status === 401) {
+      throw new Error("Unauthorized action. API key may be invalid.");
+
+    } else {
+      throw new Error(`${response.statusText}`);
+    }
+  }
+
+  try {
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error('Failed to parse JSON response');
+  }
+}
+
+export function parseSpotifyID(url:string) {
+  const regex = /https:\/\/open\.spotify\.com\/(playlist|album)\/([a-zA-Z0-9]+)(?:\?si=[a-zA-Z0-9]+)?/;
+  const match = url.match(regex);
+  return match ? match[2] : null; // match[2] is the group that captures the ID
+}
+
+export function isValidSpotifyURL(url:string) {
+  const regex = /^https:\/\/open\.spotify\.com\/(playlist|album)\/[a-zA-Z0-9]+(?:\?si=[a-zA-Z0-9]+)?$/;
+  return regex.test(url);
+}

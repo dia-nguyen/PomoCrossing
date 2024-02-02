@@ -2,9 +2,9 @@ import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import React from "react";
 
 export interface SettingsContextProps {
-  videoBackground: DataProps;
+  videoBackground: VideoProps;
   setVideoBackground: ({ }) => void;
-  spotifyPlaylist: DataProps;
+  spotifyPlaylist: VideoProps;
   setSpotifyPlaylist: ({ }) => void;
   isTimerLocked: boolean;
   setIsTimerLocked: ({ }) => void;
@@ -38,7 +38,7 @@ export interface ChildrenProps {
   children: React.ReactNode;
 }
 
-export interface DataProps {
+export interface VideoProps {
   label: string;
   value: string;
   id: string;
@@ -47,6 +47,11 @@ export interface SoundProps {
   label: string;
   id: string;
   icon: IconDefinition;
+}
+
+export interface SpotifyPlaylistProps {
+  id: string;
+  name: string;
 }
 
 export type TimerSize = {
@@ -68,19 +73,31 @@ export type TimerSettings = {
   timerLength: TimerLengthProps;
   timerSize: TimerSize;
   isExpanded: boolean;
+  isAlertSoundEnabled: boolean,
+  isAlertShowing: boolean,
 };
 
 export type VideoSettings = {
-  videoBackground: DataProps;
+  videoBackground: VideoProps;
 };
 
 export type MusicPlayerSettings = {
-  spotifyPlaylist: DataProps;
+  spotifyPlaylist: SpotifyPlaylistProps;
   isExpanded: boolean;
   isHidden: boolean;
+  customSpotifyPlaylist: string;
 };
 
 export type AmbienceSettings = {
   currentSound: SoundProps;
   isHidden: boolean;
 };
+
+export type Playlist = {
+  name: string;
+  description: string;
+  id: string;
+  images: {
+    url:string
+  }[];
+}
