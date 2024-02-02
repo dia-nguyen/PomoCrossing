@@ -3,7 +3,7 @@ import { fetcher, parseSpotifyID } from "./helpers";
 import { Playlist } from "./types";
 import { useEffect, useState } from "react";
 
-const API_URL = process.env.API_URL;
+const API_URL = process.env.API_URL || "";
 
 export function useFetchPlaylists() {
   const resource = "v1/me/playlists";

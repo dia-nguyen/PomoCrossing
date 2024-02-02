@@ -4,6 +4,7 @@ const prod = process.env.NODE_ENV === 'production'
 const nextConfig = {
   env: {
     AMBIENT_URL: process.env.AMBIENT_URL,
+    API_URL: process.env.API_URL,
   },
   reactStrictMode: false,
 }

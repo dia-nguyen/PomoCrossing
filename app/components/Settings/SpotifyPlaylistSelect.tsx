@@ -1,11 +1,11 @@
 "use client";
+
 import { RadioGroup, Radio, cn } from "@nextui-org/react";
 import { Image } from "@nextui-org/react";
-import { useFetchPlaylist, usePopulatePlaylists } from "@/app/lib/spotify";
+import { usePopulatePlaylists } from "@/app/lib/spotify";
 import { useContext, useEffect, useRef, useState } from "react";
 import { settingsContext } from "../SettingsContext";
 import { saveToLocalStorage } from "../../lib/settings";
-import { Playlist } from "@/app/lib/types";
 
 export const PlaylistRadio = (props: any) => {
   const { children, ...otherProps } = props;

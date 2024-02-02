@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-const SPOTIFY_API_URL = "https://api.spotify.com";
-const SPOTIFY_AUTH_URL = "https://accounts.spotify.com/api";
+const SPOTIFY_API_URL = process.env.SPOTIFY_API_URL || "";
+const SPOTIFY_AUTH_URL = process.env.SPOTIFY_AUTH_URL || "";
 const SPOTIFY_CLIENT_ID = process.env.SPOTIFY_CLIENT_ID || "";
 const SPOTIFY_CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET || "";
 const REFRESH_TOKEN = process.env.REFRESH_TOKEN || "";
