@@ -49,11 +49,31 @@ export default function Settings() {
     <>
       <SettingsButton handleClick={() => onOpen()} />
       <Modal backdrop="transparent" isOpen={isOpen} onOpenChange={onOpenChange} size="lg" className="text-default-700"
-        // isDismissable={false}
+        scrollBehavior="inside"
         classNames={{
           backdrop: "backdrop-saturate-100",
           wrapper: "justify-end  h-full sm:p-5 p-2",
-          base: "m-0 mx-0 sm:mx-0 h-full"
+          base: "m-0 mx-0 sm:mx-0 h-full max-h-full"
+        }}
+        motionProps={{
+          variants: {
+            enter: {
+              x: 0,
+              opacity: 1,
+              transition: {
+                duration: 0.3,
+                ease: "easeOut",
+              },
+            },
+            exit: {
+              x: 100,
+              opacity: 0,
+              transition: {
+                duration: 0.2,
+                ease: "easeIn",
+              },
+            },
+          }
         }}
       >
         <ModalContent>
@@ -113,7 +133,7 @@ function TimerSettings() {
 function BackgroundSettings() {
   return (
     <>
-      <BackgroundSelect/>
+      <BackgroundSelect />
     </>
   );
 }
@@ -131,9 +151,9 @@ function SpotifySettings() {
     <>
       <SpotifyPlayerToggle />
       <SpotifyPlayerSize />
-      <SpotifyCustomPlaylistInput/>
-      <SpotifyPlaylistSelect/>
-      <SpotifyNotice/>
+      <SpotifyCustomPlaylistInput />
+      <SpotifyPlaylistSelect />
+      <SpotifyNotice />
     </>
   );
 }

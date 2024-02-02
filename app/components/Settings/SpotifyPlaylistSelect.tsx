@@ -19,7 +19,7 @@ export const PlaylistRadio = (props: any) => {
           "data-[selected=true]:border-primary data-[selected=true]:opacity-100"
         ),
         wrapper: "hidden",
-        labelWrapper: "ml-0"
+        labelWrapper: "ml-0 rounded-[3px] overflow-hidden"
       }}
     >
       {children}
@@ -65,29 +65,35 @@ export default function SpotifyPlaylistSelect() {
   return (
     <RadioGroup label="Backgrounds"
       classNames={{
-        wrapper: "text-center grid grid-cols-4 gap-x- gap-y-16 mb-16",
+        wrapper: "text-center grid  grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-y-3 mb-16",
         label: "hidden"
       }}
       value={value}
       onValueChange={setValue}>
 
       {playlists.map((playlist) => (
-        <PlaylistRadio value={playlist.id} key={playlist.id}>
-          <div className="overflow-hidden rounded w-[96px] h-[96px]">
-            <Image
-              width={200}
-              height={200}
-              classNames={{ wrapper: "h-full w-full max-w-full" }}
-              className="rounded hover:scale-110 transition-all ease-in-out duration-1000 w-full h-full object-cover"
-              alt="NextUI hero Image"
-              src={`${playlist.image}`}
-            />
-          </div>
-          <div className="absolute mt-2 text-center w-full">
+        <span key={playlist.id}>
+          <PlaylistRadio value={playlist.id}>
+            <div className="overflow-hidden">
+              <Image
+                sizes="100vw"
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                }}
+                loading="lazy"
+                radius="none"
+                className="aspect-square hover:scale-110 transition-all ease-in-out duration-1000 w-full h-full object-cover"
+                alt="NextUI hero Image"
+                src={`${playlist.image}`}
+              />
+            </div>
+          </PlaylistRadio>
+          <div className="text-center w-full">
             <p className="text-sm line-clamp-2">{playlist.name}</p>
             <p className="text-2xs leading-tight text-default-300 line-clamp-2">{formatDescription(playlist.description)}</p>
           </div>
-        </PlaylistRadio>
+        </span>
       ))}
 
 
