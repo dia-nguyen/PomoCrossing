@@ -1,0 +1,86 @@
+"use client";
+import { RadioGroup, Radio, cn } from "@nextui-org/react";
+import { Image } from "@nextui-org/react";
+import { useFetchPlaylist, usePopulatePlaylists } from "@/app/lib/spotify";
+import { useContext, useEffect, useRef, useState } from "react";
+import { settingsContext } from "../SettingsContext";
+import { saveToLocalStorage } from "../../lib/settings";
+import { Playlist } from "@/app/lib/types";
+
+export const PlaylistRadio = (props: any) => {
+  const { children, ...otherProps } = props;
+  return (
+    <Radio
+      {...otherProps}
+      classNames={{
+        base: cn(
+          "inline-flex m-0 bg-content1 hover:bg-content2 items-center justify-between",
+          "w-full p-0 cursor-pointer border-transparent opacity-80 hover:opacity-100 transition-opacity duration-500 ease-in-out rounded-lg gap-2 border-5",
+          "data-[selected=true]:border-primary data-[selected=true]:opacity-100"
+        ),
+        wrapper: "hidden",
+        labelWrapper: "ml-0"
+      }}
+    >
+      {children}
+    </Radio>
+  );
+};
+
+export default function SpotifyPlaylistSelect() {
+  const { setMusicPlayerSettings, musicPlayerSettings } = useContext(settingsContext);
+  const musicPlayerSettingsRef = useRef(musicPlayerSettings);
+  const { spotifyPlaylist } = musicPlayerSettingsRef.current;
+  const playlists = usePopulatePlaylists(musicPlayerSettings.customSpotifyPlaylist);
+  const [value, setValue] = useState<string>(spotifyPlaylist.id);
+
+
+  const formatDescription = (description: string) => {
+    let formatDescription = description.replace("(PC)", "").toString();
+    return new DOMParser().parseFromString(formatDescription, 'text/html').body.textContent;
+  };
+
+  useEffect(() => {
+    musicPlayerSettingsRef.current = musicPlayerSettings;
+  }, [musicPlayerSettings]);
+
+  useEffect(() => {
+    if (value) {
+      const selectedPlaylist = playlists.find(playlist => playlist.id === value);
+      if (selectedPlaylist) saveToLocalStorage(selectedPlaylist, musicPlayerSettingsRef.current, "musicPlayerSettings", "spotifyPlaylist", setMusicPlayerSettings);
+    }
+  }, [value, setMusicPlayerSettings]);
+
+
+  return (
+    <RadioGroup label="Backgrounds"
+      classNames={{
+        wrapper: "text-center grid grid-cols-4 gap-x- gap-y-16 mb-16",
+        label: "hidden"
+      }}
+      value={value}
+      onValueChange={setValue}>
+
+      {playlists.map((playlist) => (
+        <PlaylistRadio value={playlist.id} key={playlist.id}>
+          <div className="overflow-hidden rounded w-[96px] h-[96px]">
+            <Image
+              width={200}
+              height={200}
+              classNames={{ wrapper: "h-full w-full max-w-full" }}
+              className="rounded hover:scale-110 transition-all ease-in-out duration-1000 w-full h-full object-cover"
+              alt="NextUI hero Image"
+              src={`${playlist.image}`}
+            />
+          </div>
+          <div className="absolute mt-2 text-center w-full">
+            <p className="text-sm line-clamp-2">{playlist.name}</p>
+            <p className="text-2xs leading-tight text-default-300 line-clamp-2">{formatDescription(playlist.description)}</p>
+          </div>
+        </PlaylistRadio>
+      ))}
+
+
+    </RadioGroup>
+  );
+}
