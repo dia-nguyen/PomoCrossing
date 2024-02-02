@@ -29,7 +29,7 @@ export default function Token() {
 /**
  * Get Token and add to local storage
  */
-export function useFetchRefreshToken(query: string) {
+function useFetchRefreshToken(query: string) {
   const { data, error } = useSWR(`${API_URL}/token?code=${query}`, async () => {
     const response = await fetch(`${API_URL}/token?code=${query}`, {
       method: "post"
