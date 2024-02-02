@@ -70,5 +70,7 @@ export function usePopulatePlaylists(custom: string) {
     }
   }, [playlists, playlist, fullPlaylist]); // Notice fullPlaylist is also a dependency now
 
-  return fullPlaylist;
+  return {
+    playlists: fullPlaylist,
+  }
 }
