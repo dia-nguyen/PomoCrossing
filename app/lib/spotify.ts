@@ -2,8 +2,8 @@ import useSWR from "swr";
 import { fetcher, parseSpotifyID } from "./helpers";
 import { Playlist } from "./types";
 import { useEffect, useState } from "react";
-import { fallbackPlaylists } from "./data";
-const API_URL = "http://localhost:3000/api/spotify";
+
+const API_URL = process.env.API_URL;
 
 export function useFetchPlaylists() {
   const resource = "v1/me/playlists";
