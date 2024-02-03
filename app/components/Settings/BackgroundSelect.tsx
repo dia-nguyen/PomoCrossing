@@ -6,6 +6,8 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { settingsContext } from "../SettingsContext";
 import { saveToLocalStorage } from "../../lib/settings";
 
+const PREVIEW_URL = "https://pomocrossing.s3.us-west-1.amazonaws.com/bg-preview";
+
 export const BackgroundRadio = (props: any) => {
 
   const { children, ...otherProps } = props;
@@ -60,8 +62,6 @@ export default function BackgroundSelect() {
         <span key={video.value}>
           <BackgroundRadio value={video.value} >
             <Image
-              // width={800}
-              // height={200}
               sizes="100vw"
               style={{
                 width: '100%',
@@ -71,7 +71,7 @@ export default function BackgroundSelect() {
               radius="none"
               className=" hover:scale-110 transition-all ease-in-out duration-1000 object-cover object-center aspect-video"
               alt={video.label}
-              src={`/bg-preview/${video.value}.png`}
+              src={`${PREVIEW_URL}/${video.value}.png`}
             />
             {/* </div> */}
           </BackgroundRadio>
