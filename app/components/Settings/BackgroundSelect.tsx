@@ -64,7 +64,7 @@ export default function BackgroundSelect() {
             <Image
               sizes="100vw"
               style={{
-                width: '100%',
+                width: 'auto',
                 height: 'auto',
               }}
               loading="lazy"
