@@ -65,7 +65,7 @@ export default function SpotifyPlaylistSelect() {
   return (
     <RadioGroup label="Backgrounds"
       classNames={{
-        wrapper: "text-center grid  grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-y-3 mb-16",
+        wrapper: "text-center grid  grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-y-3 mb-4",
         label: "hidden"
       }}
       value={value}

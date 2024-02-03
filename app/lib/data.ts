@@ -44,6 +44,13 @@ export const ambientSounds = [
 ];
 
 export const getDefaultSettings = () => {
+  let isMobile = false;
+
+  if (typeof window !== 'undefined') {
+    if (window.innerWidth <= 724) {
+      isMobile = true;
+    }
+  }
   return {
     timer: {
       timerLength: defaultTimer,
@@ -62,11 +69,11 @@ export const getDefaultSettings = () => {
       },
       customSpotifyPlaylist: "",
       isExpanded: true,
-      isHidden: false,
+      isHidden: isMobile,
     },
     ambience: {
       currentSound: ambientSounds[0],
-      isHidden: false,
+      isHidden: isMobile,
     }
   };
 }

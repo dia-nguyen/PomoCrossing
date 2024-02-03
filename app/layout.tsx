@@ -6,7 +6,7 @@ const varelaRound = Varela_Round({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-varela-round',
-  weight: ['400'],
+  weight: '400',
 });
 
 export const viewport = {
