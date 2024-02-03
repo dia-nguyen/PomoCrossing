@@ -52,7 +52,7 @@ export default function Settings() {
         scrollBehavior="inside"
         classNames={{
           backdrop: "backdrop-saturate-100",
-          wrapper: "justify-end  h-full sm:p-5 p-2",
+          wrapper: "justify-end h-full p-5",
           base: "m-0 mx-0 sm:mx-0 h-full max-h-full"
         }}
         motionProps={{

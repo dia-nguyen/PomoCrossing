@@ -13,7 +13,7 @@ export default function App() {
 
   return (
     <NextUIProvider>
-      <main className="w-full h-screen grid fixed bg-primary-800">
+      <main className="w-full h-screen grid fixed bg-black">
         <SettingsProvider>
           <DialogueModal/>
           <PomodoroTimerDraggable />
