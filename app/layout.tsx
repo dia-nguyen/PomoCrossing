@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Varela_Round } from 'next/font/google';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/react';
 
 const varelaRound = Varela_Round({
   subsets: ['latin'],
@@ -35,7 +36,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/app-icons/favicon.ico" />
       </head>
-      <body className={`${varelaRound.className} acnh`}>{children}</body>
+      <body className={`${varelaRound.className} acnh`}>{children} <Analytics/></body>
     </html>
   );
 }
