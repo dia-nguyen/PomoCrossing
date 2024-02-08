@@ -1,5 +1,5 @@
 "use client";
-const VIDEO_BG_URL = process.env.VIDEO_BG_URL;
+const VIDEO_BG_URL = "https://pomocrossing.s3.us-west-1.amazonaws.com/background-videos"
 
 export default function VideoEmbedBackground(){
 
