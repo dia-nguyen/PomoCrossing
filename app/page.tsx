@@ -8,6 +8,7 @@ import YoutubeBackground from "./components/YoutubeBackground/YoutubeBackground"
 import SpotifyDraggable from "./components/Spotify/SpotifyDraggable";
 import DialogueModal from "./components/DialogueBubble/DialogueBubble";
 import AmbientWidgetDraggable from "./components/AmbientSounds/AmbientWidgetDraggable";
+import VideoEmbedBackground from "./components/VideoEmbedBackground/VideoEmbedBackground";
 
 export default function App() {
 
@@ -20,7 +21,8 @@ export default function App() {
           <Settings />
           <AmbientWidgetDraggable/>
           <SpotifyDraggable/>
-          <YoutubeBackground/>
+          <VideoEmbedBackground/>
+          {/* <YoutubeBackground/> */}
         </SettingsProvider>
       </main>
     </NextUIProvider>
