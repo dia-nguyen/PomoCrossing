@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Varela_Round } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
+import { ClerkProvider } from '@clerk/nextjs';
 
 const varelaRound = Varela_Round({
   subsets: ['latin'],
@@ -13,7 +14,7 @@ const varelaRound = Varela_Round({
 export const viewport = {
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: "#02323b",
+  themeColor: "#FFFFFF",
 };
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   appleWebApp: {
     title: 'Pomo Crossing',
-    statusBarStyle: 'black',
+    statusBarStyle: 'black-translucent',
   },
 };
 
@@ -32,12 +33,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="/app-icons/favicon.ico" />
-      </head>
-      <body className={`${varelaRound.className} acnh`}>{children} <Analytics/></body>
-    </html>
+    <ClerkProvider>
+      <html lang="en">
+        <head>
+          <link rel="icon" href="/app-icons/favicon.ico" />
+        </head>
+        <body className={`${varelaRound.className} acnh`}>{children} <Analytics/></body>
+      </html>
+    </ClerkProvider>
   );
 }
 

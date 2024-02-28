@@ -9,8 +9,6 @@ export const videos: VideoProps[] = [
   { label: "Cozy Cabin", value: "cozy-cabin", id: "e15lUmCzvBc" },
   { label: "Rainy Day", value: "rainy-day", id: "sqY_6uSPvPc" },
   { label: "Study Cat", value: "study-cat", id: "GrG2-oX5z24" },
-  // { label: "Cafe", value: "cafe", id: "CBG0Px9oaWY" },
-  // { label: "Winter", value: "winter", id: "H1RidVTd2q4" },
 ];
 
 
