@@ -66,7 +66,7 @@ export const getDefaultSettings = () => {
     },
     video: {
       videoBackground: videos[0],
-      customVideo: {},
+      customVideoBackground: {} as VideoProps,
     },
     musicPlayer: {
       spotifyPlaylist: {
