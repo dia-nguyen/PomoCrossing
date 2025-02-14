@@ -1,22 +1,23 @@
 
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Tabs, Tab } from "@nextui-org/react";
-import SettingsButton from "./SettingsButton";
-import TimerSizeDropdown from "./TimerSizeDropdown";
-import TimerLengthSliders from "./TimeLengthSlider";
-import TimerDragLock from "./TimerDragLock";
-import SpotifyPlayerSize from "./SpotifyPlayerSize";
-import SpotifyPlayerToggle from "./SpotifyPlayerToggle";
-import AmbientToggle from "./AmbientToggle";
-import TimerExpandToggle from "./TimerExpandToggle";
+import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 import { faImages, faMusic, faStopwatch } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpotify } from "@fortawesome/free-brands-svg-icons";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Tab, Tabs, useDisclosure } from "@nextui-org/react";
+import AmbientToggle from "./AmbientToggle";
+import BackgroundCustomInput from "./BackgroundCustomInput";
 import BackgroundSelect from "./BackgroundSelect";
-import TimerSoundAlertToggle from "./TimerSoundAlertToggle";
-import TimerDisplayAlertToggle from "./TimerDisplayAlertToggle";
-import SpotifyPlaylistSelect from "./SpotifyPlaylistSelect";
-import SpotifyNotice from "./SpotifyNotice";
+import SettingsButton from "./SettingsButton";
 import SpotifyCustomPlaylistInput from "./SpotifyCustomPlaylistInput";
+import SpotifyNotice from "./SpotifyNotice";
+import SpotifyPlayerSize from "./SpotifyPlayerSize";
+import SpotifyPlayerToggle from "./SpotifyPlayerToggle";
+import SpotifyPlaylistSelect from "./SpotifyPlaylistSelect";
+import TimerLengthSliders from "./TimeLengthSlider";
+import TimerDisplayAlertToggle from "./TimerDisplayAlertToggle";
+import TimerDragLock from "./TimerDragLock";
+import TimerExpandToggle from "./TimerExpandToggle";
+import TimerSizeDropdown from "./TimerSizeDropdown";
+import TimerSoundAlertToggle from "./TimerSoundAlertToggle";
 
 
 const SETTINGS_ITEMS = [
@@ -133,6 +134,7 @@ function TimerSettings() {
 function BackgroundSettings() {
   return (
     <>
+      <BackgroundCustomInput />
       <BackgroundSelect />
     </>
   );

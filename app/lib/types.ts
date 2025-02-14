@@ -3,28 +3,28 @@ import React from "react";
 
 export interface SettingsContextProps {
   videoBackground: VideoProps;
-  setVideoBackground: ({ }) => void;
+  setVideoBackground: ({}) => void;
   spotifyPlaylist: VideoProps;
-  setSpotifyPlaylist: ({ }) => void;
+  setSpotifyPlaylist: ({}) => void;
   isTimerLocked: boolean;
-  setIsTimerLocked: ({ }) => void;
-  isAmbientLocked: boolean,
-  setIsAmbientLocked: ({ }) => void,
+  setIsTimerLocked: ({}) => void;
+  isAmbientLocked: boolean;
+  setIsAmbientLocked: ({}) => void;
   isSpotifyExpanded: boolean;
-  setIsSpotifyExpanded: ({ }) => void;
+  setIsSpotifyExpanded: ({}) => void;
   isSpotifyLocked: boolean;
-  setIsSpotifyLocked: ({ }) => void;
+  setIsSpotifyLocked: ({}) => void;
   ambienceSettings: AmbienceSettings;
-  setAmbienceSettings: ({ }) => void;
+  setAmbienceSettings: ({}) => void;
   timerSettings: TimerSettings;
-  setTimerSettings: ({ }) => void;
+  setTimerSettings: ({}) => void;
   videoSettings: VideoSettings;
-  setVideoSettings: ({ }) => void;
+  setVideoSettings: ({}) => void;
   musicPlayerSettings: MusicPlayerSettings;
-  setMusicPlayerSettings: ({ }) => void;
+  setMusicPlayerSettings: ({}) => void;
   showAlert: boolean;
-  setShowAlert:({}) => void;
-  isBreaktime: boolean,
+  setShowAlert: ({}) => void;
+  isBreaktime: boolean;
   setIsBreakTime: ({}) => void;
 }
 
@@ -73,12 +73,13 @@ export type TimerSettings = {
   timerLength: TimerLengthProps;
   timerSize: TimerSize;
   isExpanded: boolean;
-  isAlertSoundEnabled: boolean,
-  isAlertShowing: boolean,
+  isAlertSoundEnabled: boolean;
+  isAlertShowing: boolean;
 };
 
 export type VideoSettings = {
   videoBackground: VideoProps;
+  customVideoBackground: VideoProps;
 };
 
 export type MusicPlayerSettings = {
@@ -98,6 +99,6 @@ export type Playlist = {
   description: string;
   id: string;
   images: {
-    url:string
+    url: string;
   }[];
-}
+};

@@ -1,5 +1,11 @@
-import { faCloudRain, faFire, faTree, faWater, faWind } from "@fortawesome/free-solid-svg-icons";
-import { VideoProps, TimerSize, SpotifyPlaylistProps } from "./types";
+import {
+  faCloudRain,
+  faFire,
+  faTree,
+  faWater,
+  faWind,
+} from "@fortawesome/free-solid-svg-icons";
+import { SpotifyPlaylistProps, TimerSize, VideoProps } from "./types";
 
 export const videos: VideoProps[] = [
   { label: "Coffee Buddy", value: "coffee-buddy", id: "QKxV9vj5Cq8" },
@@ -13,8 +19,6 @@ export const videos: VideoProps[] = [
   // { label: "Winter", value: "winter", id: "H1RidVTd2q4" },
 ];
 
-
-
 export const timerSizes: TimerSize[] = [
   { label: "Extra Large", value: "xlarge" },
   { label: "Large", value: "large" },
@@ -24,7 +28,7 @@ export const timerSizes: TimerSize[] = [
 
 export const fallbackPlaylists: SpotifyPlaylistProps[] = [
   { name: "New Horizons", id: "4V4srZRQkxBs6iUg4llNBI" },
-  { name: "Coffee Shop",  id: "1fvxdFJ4gMaLEsC4hsgzF9" },
+  { name: "Coffee Shop", id: "1fvxdFJ4gMaLEsC4hsgzF9" },
   { name: "Study Time", id: "1KChw2emot79vRiD0zwaVD" },
   { name: "Lofi", id: "6RVYRIHf8lNXkZ84VYXUXa" },
 ];
@@ -47,7 +51,7 @@ export const ambientSounds = [
 export const getDefaultSettings = () => {
   let isMobile = false;
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     if (window.innerWidth <= 724) {
       isMobile = true;
     }
@@ -62,11 +66,12 @@ export const getDefaultSettings = () => {
     },
     video: {
       videoBackground: videos[0],
+      customVideo: {},
     },
     musicPlayer: {
       spotifyPlaylist: {
         id: "3cqUfMk0ial1ByykrwMBSA",
-        name: "Cozy Café"
+        name: "Cozy Café",
       },
       customSpotifyPlaylist: "",
       isExpanded: true,
@@ -75,7 +80,6 @@ export const getDefaultSettings = () => {
     ambience: {
       currentSound: ambientSounds[0],
       isHidden: isMobile,
-    }
+    },
   };
-}
-
+};
